@@ -1,6 +1,6 @@
 # The bivariate Bernstein collocation matrix is a P-matrix exactly through degree 22
 
-**Dominic Dabish · 26 December 2026 · Preprint and verification materials**
+**Dominic Dabish · San Diego State University · 26 December 2026 · Version 1.1.0**
 
 [Read the paper](applications/threshold22.pdf) · [LaTeX source](applications/threshold22.tex) · [Verification commands](applications/VERIFY22.md) · [Referee guide](applications/REVIEW_GUIDE.md)
 
@@ -8,9 +8,15 @@ For the bivariate Bernstein basis evaluated on the domain points of a triangle, 
 
 This is a computer-assisted proof. AI tools contributed to the mathematics, software, drafting and checks. Independent human review is still needed. Only the degree-23 example has a Lean formalization.
 
+## Changes in version 1.1.0
+
+The revised 18-page paper places the problem in its historical context, cites 19 sources, gives a discrete obstacle application from the companion, and makes the rounding estimates more explicit. The threshold, witness data and reference verification programs are unchanged. The supplementary kernel has a C++ object construction issue. Section 7 explains why the main proof does not use that implementation. The companion is unchanged and should be read with that qualification.
+
+[Revision checks and limitations](applications/audits/REVISION_1_1.md)
+
 ## Citation and reuse
 
-Dominic Dabish (2026). *The bivariate Bernstein collocation matrix is a P-matrix exactly through degree 22*. Preprint, version 1.0.0. [doi:10.5281/zenodo.25660039](https://doi.org/10.5281/zenodo.25660039)
+Dominic Dabish (2026). *The bivariate Bernstein collocation matrix is a P-matrix exactly through degree 22*. [Revised preprint, version 1.1.0](https://github.com/DomTheDeveloper/research/releases/tag/v1.1.0). [Zenodo series](https://doi.org/10.5281/zenodo.25660038) · [Original preprint, version 1.0.0](https://doi.org/10.5281/zenodo.25660039)
 
 The papers and data are available under CC BY 4.0. The software is available under MIT. See [licensing and attribution](LICENSE.md).
 
@@ -55,7 +61,7 @@ Read the verification instructions first. The last two commands can take hours. 
 
 ## Files
 
-- [Checks and limitations](applications/audits/RELEASE_CHECKS.md) explains which computations were repeated for this version.
+- [Checks and limitations](applications/audits/RELEASE_CHECKS.md) records the checks for version 1.0.0.
 - [Extended manuscript](applications/degrees.pdf) and [its source](applications/degrees.tex) provide background. The verification material in this distribution covers the threshold theorem. It does not include the separate research archives for the companion's additional results.
 - [CITATION.cff](CITATION.cff) supplies citation metadata. Cite the version used.
 

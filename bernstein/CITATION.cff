@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint and identify the version of the verification materials used."
 title: "The bivariate Bernstein collocation matrix is a P-matrix exactly through degree 22"
 type: software
-version: "1.0.0"
-url: "https://github.com/DomTheDeveloper/research/tree/v1.0.0/bernstein"
+version: "1.1.0"
+url: "https://github.com/DomTheDeveloper/research/tree/v1.1.0/bernstein"
 repository-code: "https://github.com/DomTheDeveloper/research"
 license:
   - CC-BY-4.0
@@ -11,6 +11,7 @@ license:
 authors:
   - family-names: "Dabish"
     given-names: "Dominic"
+    affiliation: "San Diego State University"
 abstract: >-
   Verification software, certificates and preprint for the positivity threshold
   of principal minors of bivariate Bernstein collocation matrices at triangular
@@ -27,6 +28,7 @@ preferred-citation:
   authors:
     - family-names: "Dabish"
       given-names: "Dominic"
+      affiliation: "San Diego State University"
   year: 2026
   status: preprint
-  doi: "10.5281/zenodo.25660039"
+  url: "https://github.com/DomTheDeveloper/research/releases/tag/v1.1.0"

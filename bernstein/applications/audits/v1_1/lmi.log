@@ -1,0 +1,10 @@
+Word 31 record 2585 passed both direct integer congruence checks.
+Word 63 record 11177 passed both direct integer congruence checks.
+Word 63 record 11394 passed both direct integer congruence checks.
+Word 63 record 11395 passed both direct integer congruence checks.
+Word 63 record 14428 passed both direct integer congruence checks.
+Word 63 record 18548 passed both direct integer congruence checks.
+Word 63 record 18696 passed both direct integer congruence checks.
+Word 63 record 19154 passed both direct integer congruence checks.
+Word 63 record 20455 passed both direct integer congruence checks.
+All nine direct certificates passed. Both drivers use FLINT.

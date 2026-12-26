@@ -1,0 +1,8 @@
+Bounds: first kernel 309-entry error below 2^-25, second kernel 156-entry error below 2^-29. Final minor and determinant budgets passed.
+22: all 64 words give 20 representatives by multiplicities of four ordered bit pairs.
+21: 13 cases, 5043 leaves. Argument by first incomplete orbit accounts for precisely 2^190 selections before symmetry reduction.
+23: signed determinant reconstructed by CRT from 172 primes. Modulus bits 10492 bound bits 10431 SHA256 950c05881f4b7791af6f71626f7510301578bd96367ec2be519b981c1da32c16
+22: word 31 unique valid second-stage records 3526 {'proj': 3525, 'limit': 92, 'lmi': 1}
+22: word 59 unique valid second-stage records 2916 {'proj': 2916, 'limit': 72}
+22: word 63 unique valid second-stage records 21064 {'proj': 21056, 'limit': 3689, 'lmi': 8}
+All 27506 sign and shape checks passed. This does not check all positive-definiteness or projection inequalities.

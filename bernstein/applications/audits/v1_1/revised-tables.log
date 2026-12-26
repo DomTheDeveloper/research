@@ -1,0 +1,11 @@
+Printed orbit table and all 16 hexadecimal masks and residues match.
+Degree 23 bit masks and both deletion patterns match the manuscript.
+Rational checks of the rounding budgets in Sections 5.3 and 7 passed.
+Degree 21 printed orbit and leaf counts verified for all 13 cases.
+64 six-bit words in 20 orbits. 17 exhausted kernel2 direct logs, visits 4962781197
+Reference 31 visits 4760468632 second-stage records 3526 closed without children 3434
+Second verifier 31 3979 groups, visits 4382241667
+Reference 59 visits 4229598379 second-stage records 2916 closed without children 2844
+Second verifier 59 3366 groups, visits 3911935925
+Reference 63 visits 33855623017 second-stage records 21064 closed without children 17375
+Orbit 63 verified ledger totals and witness correspondence. Numerical replay is separate.

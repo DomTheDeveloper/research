@@ -1,6 +1,6 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm,top=26mm,bottom=28mm]{geometry}
-\usepackage{amsmath,amsthm,amssymb,booktabs}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=24mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amssymb,booktabs}
 \usepackage{microtype,xcolor}
 \definecolor{ink}{HTML}{164665}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
@@ -16,50 +16,49 @@
 \newcommand{\I}{\mathcal I}
 \newcommand{\D}{\mathcal D}
 \newcommand{\diag}{\operatorname{diag}}
-\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\providecommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
-\title{\vspace{-10mm}\Large\bfseries The bivariate Bernstein collocation matrix\\ is a $P$-matrix exactly through degree 22}
-\author{\large Dominic Dabish}
-\date{\small Preprint, 26 December 2026}
+\title[Bernstein collocation and the degree-22 threshold]{The bivariate Bernstein collocation matrix is a $P$-matrix exactly through degree 22}
+\author{Dominic Dabish}
+\address{San Diego State University, San Diego, California, USA}
+\subjclass[2020]{Primary 41A05. Secondary 41A63, 15A15, 15B48, 65G20}
+\keywords{Bernstein polynomials, collocation matrices, principal minors, $P$-matrices, computer-assisted proof}
+\thanks{Original preprint and verification materials are available at
+\href{https://doi.org/10.5281/zenodo.25660039}{doi:10.5281/zenodo.25660039}
+and in the \href{https://github.com/DomTheDeveloper/research/releases/tag/v1.0.0}{version 1.0.0 release}, respectively.}
 \begin{document}
-\maketitle
-\vspace{-1.4em}
 \begin{abstract}
-Lai and Schumaker conjectured that every principal submatrix of the
-collocation matrix $M_d$ of the bivariate Bernstein basis of degree $d$
-at the domain points of a triangle is nonsingular. A stronger form
-asserts that every principal minor is positive, so that $M_d$ is a
-$P$-matrix. Positivity had been reported through degree 20 and was
-refuted in degrees 41 and 24. We prove that $M_d$ is a $P$-matrix
-if and only if $d\le22$. For every $d\ge23$
-we exhibit a negative principal minor, of order 131 in degree 23, and
-one fixed triangular pattern of deletions serves all $d\ge56$. For
-$d\le20$ a positive diagonal multiplier is verified in integer
-arithmetic. No such multiplier exists in degrees 21 and 22, and these
-two degrees are settled by large computer-assisted proofs. In degree 22
-a branch-and-bound search over families of selections discharges each
-family by a quadratic form and, for the hardest families, chooses the
-form anew for each one. Each form is checked in integer arithmetic, its
-Gram matrix is enclosed in ball arithmetic, and the test at each node
-is a floating-point elimination covered by an explicit rounding
-analysis. Every search was replayed from its starting point, and the
-records of the three hardest classes were replayed on machines other
-than those that produced them. A second implementation checked 19
-of the 20 degree-22 classes. A variant that uses coordinate symmetry
-checked the remaining class. These computer-assisted proofs have
-yet to receive independent human review. The result implies that the
-nonsingularity conjecture holds through degree 22. It remains open
-from degree 23 onward.
+Let $M_d$ be the collocation matrix of the bivariate Bernstein basis
+at the degree-$d$ domain points of a triangle. We prove that every
+principal minor of $M_d$ is positive if and only if $1\le d\le22$.
+An order-131 principal minor is negative in degree 23. Orbit reductions
+and complementary minors give a negative principal minor in every higher
+degree. A single polynomial sign argument covers all degrees from 56 onward.
+A positive diagonal multiplier certifies positivity through degree 20.
+We prove that this approach fails in degrees 21 and 22 and give
+computer-assisted proofs for both degrees. In degree 21 we certify
+Schur complements by integer inequalities. In degree 22 we use
+quadratic forms to test whole families of principal submatrices, with
+integer certificates, interval enclosures and explicit error bounds
+for floating-point elimination. The result proves the Lai--Schumaker
+nonsingularity conjecture through degree 22. Nonsingularity in higher
+degrees remains open.
 \end{abstract}
-\noindent\small\textbf{Keywords.} Bernstein polynomials, collocation
-matrix, principal minors, $P$-matrix, computer-assisted proof.\\
-\textbf{2020 Mathematics Subject Classification.} 41A05, 41A63, 15A15, 15B48, 65G20.
-\normalsize
+\maketitle
 
 \section{Introduction}\label{sec:intro}
+Suppose that some Bernstein coefficients of a polynomial on a
+triangle are prescribed. Can the remaining coefficients be recovered
+from values at the corresponding domain points? After subtracting
+the known terms, the matrix of this interpolation problem is a
+principal submatrix of a single collocation matrix. Its determinant
+governs uniqueness. Asking that all these determinants be positive
+leads to a sharper question with an exact degree threshold.
+
 Let $d\ge1$. Write $\D_d=\{p\in\mathbb Z_{\ge0}^3:p_1+p_2+p_3=d\}$ for
-the domain points of a triangle and $\I_d$ for those with all three
+the indices of the domain points $p/d$ of a triangle and $\I_d$ for those with all three
 coordinates positive. In barycentric coordinates $\tau$ the Bernstein
 basis polynomials and their collocation matrix are
 \[
@@ -73,21 +72,33 @@ matrix $M_d[\Gamma]$ is the matrix of the problem of interpolating
 values at the points $p/d$, $p\in\Gamma$, from the span of the
 $B_q$, $q\in\Gamma$.
 
-Lai and Schumaker \cite[Conjecture 2.22]{LS} conjectured that
-$M_d[\Gamma]$ is nonsingular for every nonempty $\Gamma\subseteq\D_d$.
-The stronger statement that every such determinant is positive,
-that is, that $M_d$ is a $P$-matrix, has also been studied. Jakli\v c
-and Kandu\v c
-\cite{JK} established positivity through degree 17 and Foucart
-\cite[Proposition 5]{Fou} states it through degree 20. In every
-degree, Floater \cite{Flo} proved positivity for sets of three points,
-and \cite{Fou} proves it for several families of sets. Wu and Deng
-\cite{WD} disproved positivity in degree 41 with a minor of order 758,
-and Gro\v selj \cite{G} found a negative minor of order 106 in degree
-24. These examples leave two questions about positivity. At which degree
-does it first fail, and in which higher degrees does it fail? We answer
-both. A negative minor is nonzero, so the examples themselves do
-not resolve the nonsingularity question.
+On the full grid the interpolation problem has a unique solution.
+Indeed, in the Bernstein basis the matrix of the operator
+$f\mapsto\sum_{p\in\D_d} f(p/d)B_p$ on polynomials of degree at
+most $d$ is $M_d$. Its eigenvalues are positive
+\cite{CW}. This spectral argument gives no such conclusion for
+an arbitrary principal submatrix.
+
+Schumaker dates the nonsingularity question to 2003
+\cite[p.~413]{Sch}. In the formulation of Lai and Schumaker
+\cite[Conjecture~2.22]{LS}, is $M_d[\Gamma]$ nonsingular for
+every nonempty $\Gamma\subseteq\D_d$? The stronger conjecture asks
+whether every such determinant is positive, that is, whether $M_d$
+is a $P$-matrix. Foucart \cite{F15} discussed both formulations and
+their relation to interpolation and linear complementarity.
+
+Jakli\v c and Kandu\v c \cite{JK} established positivity through
+degree 17. Foucart \cite[Proposition~5]{Fou} gives the bound 20.
+Other results fix the geometry or size of the selection while
+allowing the degree to vary. Floater \cite{Flo} proved positivity
+for three points, and Foucart \cite[Section~3]{Fou} treats, among
+other cases, complete parallel lines followed by a partial line.
+
+Wu and Deng \cite{WD} disproved the stronger conjecture in degree
+41 with a negative principal minor of order 758. Gro\v selj
+\cite{G} found one of order 106 in degree 24 and asked where
+positivity first fails and what happens above degree 24. We answer
+both questions.
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 The matrix $M_d$ is a $P$-matrix if and only if $d\le22$. In
@@ -104,13 +115,23 @@ the linear complementarity problem with matrix $M_d$ has exactly one
 solution for every right-hand side.
 \end{corollary}
 
-The last statement is the standard characterization of $P$-matrices
-\cite{CPS}. A negative determinant is nonzero, so
-Theorem~\ref{thm:main} says nothing about nonsingularity for $d\ge23$.
-That question remains open. We know of no singular principal
-submatrix in any degree.
+The last statement follows from the classical characterization
+of $P$-matrices \cite[Theorem~3.3.7]{CPS}. A negative determinant is nonzero.
+Whether a principal determinant can vanish for $d\ge23$ remains open.
 
-\paragraph{The four parts of the proof.}
+\subsubsection*{Why the last two positive degrees require a different argument}
+Foucart \cite[Section~3.1]{Fou} describes a diagonal scaling test
+on the interior block. Our integer certificates reproduce its range.
+Proposition~\ref{prop:nodiag} proves that in degrees 21 and 22 even a
+positive semidefinite symmetric part is impossible with a single
+positive diagonal multiplier. We therefore organize the selections
+into families. In degree 21 we certify the Schur complement for
+each family. In degree 22 the key step is to allow a multiplier
+of either sign on the central labels. Only the label at which the
+determinant first fails to be positive needs a sign restriction
+in the contradiction argument of Theorem~\ref{thm:cert}.
+
+\subsubsection*{The four parts of the proof}
 \begin{enumerate}
 \item \emph{Degrees $d\ge23$} (Section~\ref{sec:negative},
 Theorem~\ref{thm:negative}). Explicit sets containing a negative
@@ -149,9 +170,11 @@ particular, the proofs for degrees 21 and 22 and the programs that
 carry them out have not yet been reviewed independently by a person.
 Apart from the programs, this document is self-contained with respect
 to the Main Theorem. A longer companion document \cite{D} in the same
-archive contains further results that are not used here.
+archive shares the proof of the threshold with this article and
+contains additional results that are not used here. This revision adds historical context and an application adapted
+from the companion to the proof in the original preprint.
 
-\paragraph{Notation and three elementary facts.}
+\subsubsection*{Notation and three elementary facts}
 Let $N_d(p,q)=p^q$. Since $M_d(p,q)=\binom dq d^{-d}N_d(p,q)$, the
 matrices $M_d$ and $N_d$ differ by a positive column scaling and
 corresponding principal minors have the same sign. For symmetric
@@ -175,11 +198,13 @@ any principal block to $[(i/(d-i))^j]_{i,j\in J}$ for
 $J\subseteq\{1,\ldots,d-1\}$. Its generalized Vandermonde determinant
 is positive. Indeed, a nontrivial linear combination of the columns
 cannot vanish at all nodes by Descartes' rule. The sign is constant on
-ordered positive nodes and is positive by taking nodes
+strictly increasing positive nodes and is positive by taking nodes
 $t,t^2,\ldots,t^{|J|}$ with $t\to\infty$, where the identity
 permutation gives the unique largest exponent.
 \end{proof}
-This reduction appears in \cite{WD,Fou}.
+This reduction appears in \cite{Fou,WD}. The following sufficient
+condition is the diagonal Lyapunov inequality in the positive sign
+convention of Barker, Berman and Plemmons \cite{BBP}.
 
 \begin{lemma}[Diagonal multiplier]\label{lem:mult}
 Let $A$ be a real square matrix and $D$ a positive diagonal matrix
@@ -189,7 +214,7 @@ with $AD+DA^T\succ0$. Then every principal minor of $A$ is positive.
 For an index set $J$ the matrix $A[J]D[J]$ has positive definite
 symmetric part, so its eigenvalues have positive real part. Real
 eigenvalues are positive and conjugate pairs have positive products.
-Hence $\det A[J]\det D[J]>0$.
+Hence $\det A[J]\det D[J]>0$. Since $\det D[J]>0$, the claim follows.
 \end{proof}
 
 \begin{lemma}[Integer test for definiteness]\label{lem:congruence}
@@ -393,7 +418,7 @@ forward-difference formula is exact and gives
 \]
 For every nonnegative integer $t$ the first summand is strictly negative
 and all others are nonpositive. This covers all $d\ge56$.
-The respective orders are $\binom{39}{2}-26=715$ and
+There are $(m+1)(m+2)/2$ points in $F_m$, so the respective orders are $\binom{39}{2}-26=715$ and
 $\binom{32}{2}-15=481$.
 \end{proof}
 
@@ -417,7 +442,7 @@ For degrees three through twenty the file \texttt{diagonal.json.gz}
 supplies positive integer weights on $\I_d$ in lexicographic order.
 The program \texttt{diagonal.py} clears the denominators and verifies
 that all pivots of the symmetric matrix are positive, by fraction-free
-elimination with no row interchanges. On the open edges through degree
+elimination with no row interchanges (see Bareiss \cite{Bareiss}). On the open edges through degree
 twenty the weights $1/(j(d-j))$ suffice, as \texttt{diagonal.py}
 checks by the leading principal determinants after clearing
 denominators. Vertex blocks are
@@ -459,8 +484,8 @@ zero component, and the entries $L_{ii}=-(A^Tz)_i/(d^dz_i)$ have
 strictly positive real part and satisfy $(M_d[\I_d]^T+L)z=0$. With
 increment one on the boundary, $M_d+L$ is block triangular in the
 order of Lemma~\ref{lem:face}, and its interior block
-$M_d[\I_d]+L[\I_d]$ is singular, so $M_d+L$ is singular, a
-contradiction.
+$M_d[\I_d]+L[\I_d]$ is singular by invariance of the determinant
+under transposition. This contradicts nonsingularity of $M_d+L$.
 \end{proof}
 
 \section{Degree 21}\label{sec:21}
@@ -469,7 +494,10 @@ contradiction.
 All principal minors of $M_{21}$ are positive.
 \end{theorem}
 
-The proof uses binary trees over selections. At a split on a label the
+Griffin and Tsatsomeros \cite{GT} use submatrix extraction and
+Schur complementation to compute all principal minors. We use the
+same two operations but stop once one certificate covers all
+remaining choices. At a split on a label the
 \emph{exclusion} branch deletes that row and column. The
 \emph{inclusion} branch checks that the diagonal entry is positive
 and passes to the Schur complement, which carries the sign of every
@@ -498,7 +526,10 @@ simultaneous permutation preserves the determinant. Thus case $j$ fixes
 every earlier orbit as included, deletes just $p_j$, and leaves every
 other label free. The last case fixes all 58 labels in the twelve
 orbits as included. This covers all $2^{190}$ interior selections,
-with possible overlap.
+with possible overlap. Indeed, if $h_j=\sum_{i<j}|O_i|$, the number
+of selections whose first incomplete orbit is $O_j$ before reduction
+by symmetry is $(2^{|O_j|}-1)2^{190-h_j-|O_j|}$. Summing these
+differences and adding $2^{190-58}$ for the last case gives $2^{190}$.
 
 The certificate \texttt{degree21.json.gz} gives the splits and leaf
 weights of a tree for each of the 13 cases. The program
@@ -693,11 +724,11 @@ the $306$ \emph{constraint vectors} $22^{22}e_j$ and $A_j$,
 $j\in C'$, each normalized to unit length in the inner product of
 $K^{-1}$, followed by the three \emph{targets}
 $\tfrac14\sqrt s\,u_k$. Let $\Theta$ be their exact Gram matrix, of
-order 309. The driver encloses each entry of $2^{48}\Theta$ in ball
-arithmetic of 160 or 200 bits, requires the enclosure to lie within
+order 309. Using Arb ball arithmetic \cite{Arb} through Python-FLINT,
+the driver encloses each entry of $2^{48}\Theta$ at 160 or 200 bits, requires the enclosure to lie within
 one unit of an integer, forms the symmetric integer matrix of these
 integers and adds 320 units to each diagonal entry. Call the result
-$G$, at scale $2^{48}$. The driver checks that $G$ is symmetric, that
+$2^{48}G$, so that $G$ denotes the rescaled matrix. The driver checks that $G$ is symmetric, that
 its constraint diagonals lie below $1.01$ and its target diagonals
 below $0.32$. Then $G\succeq\Theta$, because $G-\Theta$ has diagonal
 entries above 319 units and 308 off-diagonal entries per row, each
@@ -726,7 +757,7 @@ time in a fixed order, then those chosen by the branching along the
 path, and discard a cube as soon as this test passes. The order
 affects only the running time.
 
-The eliminations \eqref{update} are carried out in IEEE binary64 with
+The eliminations \eqref{update} are carried out in IEEE binary64 \cite{IEEE} with
 rounding to nearest, correctly rounded square roots, and no
 contraction or reassociation other than explicitly written fused
 multiply-subtract operations. Two versions of the kernel are used,
@@ -812,14 +843,16 @@ and of the targets. We claim
 where $f_k=\max(0,2^{-42}-g_k)$ and every entry of $E$ has absolute
 value below $2^{-37}$.
 
-Every factor used is checked by the kernel to have magnitude at most
-$1.1$. A test that passes uses only the three target factors. The
-kernel also checks that every input entry is below 2 in absolute
-value. For each entry the recurrence therefore starts below 2 and
-subtracts at most 153 products of size at most $1.21$. Partial sums
-remain below 190 in magnitude. Each product and subtraction
-together incurs less than $2^{-45}$ absolute error, including the
-explicit fused subtractions. A later imposed pivot must have
+The kernel bounds every factor used by the binary64 number
+represented by \texttt{1.1}, which is less than $1.100001$.
+An early successful test needs only the three target factors.
+The input entries have magnitude below 2. Each recurrence subtracts
+at most 153 products of magnitude below $1.100001^2<1.211$.
+A product rounded separately incurs absolute error at most $2^{-53}$.
+An ensuing subtraction or a fused update with result of magnitude
+below 190 incurs at most $2^{-46}$. Thus each step costs less than
+$2^{-45}$, and induction gives the stated range since
+$2+153(1.211+2^{-45})<190$. A later imposed pivot must have
 remained active, since the stored diagonals never increase. Hence
 its reconstruction uses all earlier products in order, and the
 cache preserves that order. Diagonal pivots are positive and below
@@ -828,8 +861,12 @@ inclusive. Undoing the final rounded multiplication by $q$ through
 real division costs less than $2^{-44}$ in absolute error,
 including subnormal rounding. The squared reciprocal of $q$ differs
 from the floored pivot by less than $2^{-48}$ by nearest rounding
-of the square root and the division. Summing these bounds gives
-the entrywise estimate.
+of the square root and the division. Indeed, with $u=2^{-53}$,
+the relative change on squaring the reciprocal is at most
+$((1+u)/(1-u))^2-1$. The pivot column diagonal uses this estimate,
+a pivot cross entry uses the division estimate, and a target pair
+uses only the recurrence. In all cases
+$153\cdot2^{-45}+2^{-44}+2^{-48}<2^{-37}$.
 
 The matrix $E$ is symmetric, since every other term of
 \eqref{backward} is, and its order is at most 156. Its spectral
@@ -848,22 +885,28 @@ $G\succeq\Theta$, the bounds on its diagonal and the bound 2 on its
 entries, and nothing else about its origin, so they apply to the Gram
 enclosure of every admissible $K$.
 
-\paragraph{The final three-by-three test.}
+\subsubsection*{The final three-by-three test}
 In both kernels the trailing diagonals are below $0.33$. The code
 subtracts a further $2^{-37}\mathrm{Id}_3$ from $\tfrac1{16}\mathrm{Id}_3-B$, more than the
 rounding error of forming the diagonal. Denote the rounded upper
 triangle in row order by $t_1,\ldots,t_6$, so that $t_1,t_4,t_6$ are
 the diagonal entries. It requires $t_1>0$, $t_1t_4-t_2^2>10^{-15}$
 and the determinant, in the evaluation order written in the code,
-greater than $10^{-16}$. The second test has absolute error below
-$10^{-15}$ since all entries have magnitude below $0.34$. Once it
+greater than $10^{-16}$. For the second test the absolute error is at most
+$2(0.34)^2\,2u/(1-2u)+2^{-990}<10^{-16}$, where $u=2^{-53}$,
+since all entries have magnitude below $0.34$. Once it
 passes, $0<t_1,t_4<0.063$ and $|t_2|<0.063$. Positive
 semidefiniteness of $B$, a Schur complement of a positive
 semidefinite matrix, gives $|t_3|,|t_5|<0.15$. Indeed, $\lvert B_{13}\rvert^2\le B_{11}B_{33}<0.063\cdot0.33<0.15^2$, and the same bound holds for $B_{23}$. The sum of the absolute
 six determinant terms is below
 $2(0.063)^2(0.34)+4(0.063)(0.15)^2<0.01$. With at most eight
-roundings along each term the error is below $2\cdot10^{-17}$,
-including any underflow. Sylvester's criterion therefore applies to a
+roundings along each term, the absolute error is at most
+$0.01\cdot 8u/(1-8u)+2^{-990}<2\cdot10^{-17}$.
+Here the additive term covers underflow: the expression uses fewer
+than 32 operations, each absolute underflow error is at most
+$2^{-1075}$, and all subsequent multipliers have magnitude below one.
+Both error bounds are strictly smaller than the respective binary64
+thresholds used by the code. Sylvester's criterion therefore applies to a
 lower bound for $\tfrac1{16}\mathrm{Id}_3-B$.
 
 \subsection{Twenty classes of selections}
@@ -873,7 +916,9 @@ position. These six labels belong to $C'$. Encode the restriction of
 a selection to them by a six-bit \emph{word} with bits in the order
 $a_3,a_2,a_1,b_3,b_2,b_1$, least significant bit first. Coordinate
 permutations act on the index $i$ of $a_i$ and $b_i$ simultaneously
-and preserve all principal determinants. The \emph{representative}
+and preserve all principal determinants. The orbit is determined
+by the multiplicities of the four possible bit pairs at a coordinate,
+so there are $\binom{3+4-1}{4-1}=20$ orbits. The \emph{representative}
 of a word is the smallest integer in its orbit. There are 20
 representatives:
 \[
@@ -911,14 +956,14 @@ $63$ & standard, then per cube & second & three stages & $33\,855\,623\,017$\\
 \end{tabular}
 \end{table}
 
-\paragraph{Fourteen classes.}
+\subsubsection*{Fourteen classes}
 For the fourteen representatives in the first row the search with
 the standard data and the first kernel, started from the six-bit
 cube, exhausts its list. The work is partitioned into independent
 tasks by fixing the next 8 or 16 answers in all possible ways. The
 searches reach at most 124 fixed labels (\texttt{forge22.txt}).
 
-\paragraph{Classes 15 and 57.}
+\subsubsection*{Classes 15 and 57}
 Word 15 selects all three $a_i$ and only $b_3$. Word 57 selects all
 three $b_i$ and only $a_3$. The reflection $\sigma$ exchanging the
 first two coordinates fixes both words and preserves principal
@@ -936,7 +981,7 @@ after $228\,025\,510$ visits. For word 57 the first search leaves
 $2\,674$ cubes after $1\,530\,054\,077$ visits, there are 153
 nonempty intersections, and they close in $1\,136\,717$ visits.
 
-\paragraph{Class 27.}
+\subsubsection*{Class 27}
 The search with the standard data and the first kernel was stopped
 after $12\,960\,011\,500$ visits with $75\,524$ cubes open, which
 contain every possible failure by the invariant. Each of
@@ -945,7 +990,7 @@ second kernel, whose allowance is smaller. All of them close, and
 only four visits beyond the cubes themselves are needed, so the class
 takes $12\,960\,011\,504$ visits in all.
 
-\paragraph{Classes 31, 59 and 63.}
+\subsubsection*{Classes 31, 59 and 63}
 These are the words with at least five of the six labels. With the
 standard data the lists were still growing after about $7\cdot10^8$
 visits per class (the prefix records summarized in
@@ -1030,10 +1075,58 @@ problem whose matrix is a $P$-matrix has exactly one solution for
 every right-hand side \cite{CPS}.
 \end{proof}
 
+\subsection*{Application to a discrete obstacle problem}
+For $d\ge3$ put $A=M_d[\I_d]$ and fix the boundary coefficients at
+zero. For obstacle values $g\in\R^{\I_d}$, consider the problem of
+finding $x$ with
+\[
+ x\ge0,\qquad Ax\ge g,\qquad x_p((Ax)_p-g_p)=0
+ \quad(p\in\I_d).
+\]
+Here $x_p$ is a Bernstein coefficient and $(Ax)_p$ is the value of
+the polynomial $U_x=\sum_{q\in\I_d}x_q B_q$ at $p/d$. These two
+quantities need not agree. By Lemma~\ref{lem:face} and the
+$P$-matrix criterion \cite{CPS}, there is a unique solution for
+every $g$ exactly when $3\le d\le22$.
+
+We give the first step of the obstacle construction in the companion
+\cite{D} to show how a negative minor yields two solutions.
+For $d\ge23$ take $J\subseteq\I_d$ with $\det A[J]<0$, which
+exists by Theorem~\ref{thm:main} and Lemma~\ref{lem:face}.
+The monic polynomial $\det(A[J]+t\,\mathrm{Id})$ is negative
+at zero, so it has a positive root $t$. Extend a nonzero real
+null vector at this root by zero outside $J$ and call it $z$.
+Write $x_p=\max(z_p,0)$ and $y_p=\max(-z_p,0)$. Set
+$g_p=\min((Ax)_p,(Ay)_p)$. Whenever $x_p>0$ we have
+$(Ax-Ay)_p=-t z_p<0$, hence $(Ax)_p=g_p$. Likewise $y_p>0$ implies $(Ay)_p=g_p$.
+Since $x-y=z\ne0$, these solutions are distinct. The Bernstein
+basis is linearly independent, so their polynomials are distinct as well.
+
+This construction imposes inequalities only at the grid points.
+Nonnegative Bernstein coefficients imply $U_x\ge0$ throughout
+the triangle, a property used in constrained approximation
+\cite{AK} and finite element variational inequalities \cite{KS}.
+A grid inequality against a general obstacle does not give this
+global comparison. For the two solutions above, however, the
+continuous obstacle $h=\min(U_x,U_y)$ realizes the data $g$
+and lies below both polynomials everywhere. The companion
+\cite{D} treats stronger regularity and multiplicity questions.
+Convergence of a finite element discretization is a separate
+question.
+
 \section{Verification}\label{sec:verify}
 
-Programs, certificates and search records are in the archive
-accompanying this paper, with instructions and expected outputs.
+\subsubsection*{Data and software availability}
+The \href{https://github.com/DomTheDeveloper/research/releases/tag/v1.0.0}{version 1.0.0 release}~\cite{Archive}
+contains the programs, certificates, search records and expected outputs.
+All paths below are relative to \texttt{bernstein/applications/} unless
+otherwise specified. The archive includes the source of the original
+preprint. The files \texttt{VERIFY22.md} and \texttt{REVIEW\_GUIDE.md}
+describe how to reproduce the calculations. From \texttt{bernstein/},
+run \texttt{bash verify.sh tables} to check the manifest and compare
+the printed data with the records. This check does not repeat the
+numerical search. The command \texttt{bash verify.sh reference22}
+replays the reference computations in degree~22.
 
 \begin{center}\footnotesize
 \begin{tabular}{lll}
@@ -1058,7 +1151,7 @@ check and the Gram enclosure of the standard data;
 \texttt{forge\_centre.py} forms the enclosures for the per-cube data
 in the same way.
 
-\paragraph{What is exact.}
+\subsubsection*{What is exact}
 In the table, \emph{exact} means integers of unbounded length,
 \emph{bounded} means integer inequalities with explicit error bounds,
 and \emph{mixed} means exact integers, interval arithmetic and
@@ -1077,7 +1170,7 @@ $\lambda,r,s$ and the branching labels; these choices affect only
 whether and how fast a check succeeds. No sign is inferred from an
 unverified floating-point value.
 
-\paragraph{Formal verification in degree 23.}
+\subsubsection*{Formal verification in degree 23}
 The file \texttt{lean/B23.lean} of the archive proves in Lean~4 with
 Mathlib that the 131 points of Section~\ref{sec:negative} are distinct
 interior domain points of degree 23 and that the corresponding
@@ -1091,7 +1184,7 @@ compiler and runtime in addition to the kernel
 (\texttt{lean/README.md}). No other part of this paper is
 formalized.
 
-\paragraph{Records and recomputation.}
+\subsubsection*{Records and recomputation}
 For the fourteen direct classes the programs store, for each class,
 the number of visits, the largest depth and a digest of the
 traversal. For the other classes they store the sequence of batches
@@ -1123,53 +1216,46 @@ Every replay finished without a discrepancy. Machines, source
 versions, times and final output lines are listed in
 \texttt{forge\_centre.txt} of the archive.
 
-\paragraph{Audit.}
-A separate program, \texttt{forge\_centre\_audit.py}, rechecked $85$
-second-stage records of the last three classes: in each sample the
-first (at most three) records closed by part 1 of
-Theorem~\ref{thm:cert}, and others drawn by a seeded random generator,
-including twelve drawn from the $3\,853$ records that
-reached the limit of $4\,000\,000$ visits. For each record it
-rebuilds $H$ or $K$ in integer arithmetic, verifies that all leading
-principal minors are positive, computes the exact inverse, compares
-every entry of the Gram enclosure with the exact rational value, and
-repeats the search of that cube with a scalar kernel that keeps no
-cache. All agreed with the records. As a control,
+\subsubsection*{Audit}
+The program \texttt{forge\_centre\_audit.py} checked 85 distinct
+second-stage records according to the archive. The sample includes
+twelve of the $3\,853$ records that reached the limit of
+$4\,000\,000$ visits. The program checks positive leading principal
+minors of $H$ for a direct certificate and of $K$ for a projection
+certificate. Only the latter requires an inverse and a search.
+It verifies an integer identity $KJ=\delta\,\mathrm{Id}$ with
+$\delta>0$, then checks the normalized Gram entries against the
+recomputed enclosure using integer comparisons. Entries of the form
+$a/\sqrt b$, with $b>0$, need not be rational. To compare such an
+entry with an integer, the program checks signs before squaring.
+It then repeats the search using a scalar kernel without a cache.
+The results agreed with the records. As a control,
 \texttt{forge\_centre\_control.py} replaces one target by a vector
 orthogonal to every constraint of a complete word, scaled so that its
 projected squared norm is $1.000001/16$. In nine cubes the search
 never discharged the planted word. The audit and the control are not
 part of the proof.
 
-\paragraph{Automated review.}
-Four reviews of the extended version \cite{D} were carried out by
-automated agents that had not taken part in the work and were
-instructed to look for errors. As reported by the agents, between
-them they compared Lemma~\ref{lem:roundB} with the kernel source and
-its compiled instructions, checked Theorem~\ref{thm:cert} against the
-driver, and recomputed with their own code the matrices, multipliers
-and Gram enclosures, the stored factors of the kernel on more than
-two hundred paths in exact rational arithmetic, the projected target
-block of all $75\,524$ cubes of class 27, and every determinant sign
-of Theorem~\ref{thm:negative} through degree 55 and at several larger
-degrees. They reran the fourteen direct searches and the certificate
-of Theorem~\ref{thm:21} with the programs of the archive and rederived
-119 of its leaves independently. They reported omissions in the
-written proofs, which were corrected, and no error in
-the mathematics, the programs or the records. What each review
-recomputed is listed in \texttt{forge\_centre.txt}.
+\subsubsection*{Additional checks and their scope}
+The archive reports four automated reviews of the extended version
+\cite{D}. The checks are listed in \texttt{forge\_centre.txt}.
+They do not replace independent human review.
 
-\paragraph{A second implementation.}
-An AI agent implemented a second verifier from the paper and its
-notes without opening the reference kernels. Its driver, Gram
-enclosures, elimination kernel and rounding analysis are in
-\texttt{kernel2/}. It shares the input data, the recorded second-stage
-integers and Python-FLINT with the reference programs. It rebuilds
-the matrices from those integers and checks their definiteness.
-It exhausted 17 classes directly and words 31 and 59 using separate
-decision trees. The following modification covers word 63.
+The supplementary implementation in \texttt{kernel2/} shares
+certificate inputs and Python-FLINT with the reference programs.
+Its authoring agent had seen parts of the reference data preparation
+code but did not consult the reference elimination kernels
+(\texttt{kernel2/NOTES.md}). Its logs report exhaustion of 17 classes
+directly and of words 31 and 59 by separate trees.
+The original \texttt{kernel2.cpp} allocates raw storage for a search
+object without constructing its vector member. This is undefined
+behavior in C++. We therefore do not rely on the historical runs of
+that program. The generator \texttt{zen63/build.py} constructs the
+object with \texttt{new} in both its stock and optimized builds,
+including the build used for word 63. The proof of
+Theorem~\ref{thm:22} uses only the reference programs listed above.
 
-\paragraph{Word 63 under coordinate permutations.}
+\subsubsection*{Word 63 under coordinate permutations}
 All six distinguished labels are present. Their set is invariant
 under $S_3$, so every coordinate permutation preserves this root
 cube. The verifier builds a binary partition of its $2^{147}$ assignments
@@ -1196,13 +1282,16 @@ Of the $388\,855$ retained cubes, two satisfied part~1 of
 Theorem~\ref{thm:cert}. The rest required $12\,679\,811\,755$
 projection visits in all. Of $21\,695$ groups of starting cubes,
 $12\,067$ were omitted in full and $9\,628$ required numerical work.
-The modified kernel uses the rounding bounds of
-\texttt{kernel2/NOTES.md}. Its split scores affect only the search
+The supplementary rounding analysis appears in
+\texttt{kernel2/NOTES.md}. As in Lemma~\ref{lem:roundB}, one can
+bound the square of the binary64 factor limit by $1.211$. At this
+bound the chain error is still less than $1.603\cdot10^{-12}$ and
+the total entrywise error remains below $2^{-39}$. Its split scores affect only the search
 order. Both children must be discharged. The counts above describe
 a separate check and are excluded from Tables~\ref{searches}
 and~\ref{stages}. No discrepancy was found.
 
-\paragraph{Limits of these checks.}
+\subsubsection*{Limits of these checks}
 The reference replays used Intel Xeon processors with AVX-512,
 g++ 13.3.0 and Python-FLINT 0.9.0, with an additional clang run
 for the fourteen direct classes. The modified word-63 check used an
@@ -1211,8 +1300,7 @@ design. The second implementation and its word-63 variant share
 code, so agreement cannot rule out a common error. The reference kernels rely on
 their drivers for the symmetry of the input, the bounds on its
 diagonal and the allowance $\eta$ of Lemma~\ref{lem:roundB}. The separate reference audit covers 85 of $27\,506$
-second-stage records. The reviewers were automated
-and share their origin with tools used in the work. At the date of
+second-stage records. The automated reviews used tools also involved in the work. At the date of
 this draft the proofs of Theorems~\ref{thm:21} and~\ref{thm:22} have
 not been reviewed independently by another person. Independent
 verification is invited, and the archive is arranged to make it
@@ -1223,22 +1311,31 @@ an hour for the fourteen direct classes, about three hours for
 classes 15, 27 and 57, and about nine hours for classes 31, 59 and
 63 (measured times are in \texttt{VERIFY22.md}).
 
-\paragraph{Use of AI tools.}
-AI coding assistants were used extensively: OpenAI Codex for
-literature searches, derivations, selection of examples, programming,
-verification and drafting, and Claude Code (Anthropic) for the
-design, programming, verification and drafting of the final part of
-the degree-22 proof, including the per-cube multipliers of
+\subsubsection*{Use of AI tools}
+OpenAI Codex assisted with literature searches, derivations, the selection
+of examples, programming, verification and drafting. Claude Code
+(Anthropic) assisted with the design, implementation, verification and
+drafting of the final part of the degree-22 proof, including the
+per-cube multipliers of
 Theorem~\ref{thm:cert} and the drivers that record and replay the
 searches. AI assistants also implemented the second verifier, developed the
 symmetry reduction for word 63, ran computational checks and reviewed
-the manuscript. The automated checks share tools with the original
-work. No AI tool is needed to run the verification programs.
+the manuscript. OpenAI Codex also assisted with the journal revision, including
+checking the estimates against the implementation, running additional
+tests, checking references and adapting the obstacle example from the companion. No AI tool is needed to run the verification programs.
 Instructions, expected results and limitations are in
 \texttt{VERIFY22.md}. The reference eliminations rely on
 Lemmas~\ref{lem:roundA} and~\ref{lem:roundB} and the final
 three-by-three test. The additional checks use the separate error
 analysis identified above.
+
+\section*{Conclusion}
+The single diagonal multiplier stops working in degree 21.
+Separate certificates for families of selections establish positivity
+in degrees 21 and 22. A negative principal minor first occurs in
+degree 23 and exists in every higher degree. For interpolation the outstanding question is whether
+some principal determinant can vanish. In particular, the negative
+minor exhibited in degree 23 is itself invertible.
 
 \appendix
 \section{Orbit data for degrees 24 through 39}\label{app:orbits}
@@ -1289,25 +1386,60 @@ product of $\det T<0$, a positive determinant and a square. The
 nonzero residues show $\det N_d[\Gamma]\ne0$, so the square is
 positive and $\det N_d[\Gamma]<0$.
 
-\begin{thebibliography}{9}\small\raggedright
+\clearpage
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{AK} L. Allen and R.~C. Kirby, Bounds-constrained polynomial
+approximation using the Bernstein basis, \arxiv{2104.11819} (2021).
+\bibitem{Bareiss} E.~H. Bareiss, Sylvester's identity and multistep
+integer-preserving Gaussian elimination, \emph{Math. Comp.} \textbf{22}
+(1968), 565--578, \doi{10.1090/S0025-5718-1968-0226829-0}.
+\bibitem{BBP} G.~P. Barker, A. Berman and R.~J. Plemmons,
+Positive diagonal solutions to the Lyapunov equations,
+\emph{Linear Multilinear Algebra} \textbf{5} (1978), 249--256,
+\doi{10.1080/03081087808817203}.
+\bibitem{CW} S. Cooper and S. Waldron, The diagonalisation of the
+multivariate Bernstein operator, \emph{J. Approx. Theory} \textbf{117}
+(2002), 103--131, \doi{10.1006/jath.2002.3683}.
 \bibitem{CPS} R.~W. Cottle, J.-S. Pang and R.~E. Stone,
 \emph{The Linear Complementarity Problem}, Academic Press, 1992.
 \bibitem{D} D. Dabish, The bivariate Bernstein collocation matrix is a
 $P$-matrix exactly through degree 22: extended version with further
-results, companion document \texttt{degrees.pdf} in the archive
-accompanying this paper, 2026.
+results, companion document \texttt{degrees.pdf} in the archive~\cite{Archive}, 2026.
+\bibitem{Archive} D. Dabish,
+\emph{Bernstein collocation and the degree-22 $P$-matrix threshold},
+software, certificates and data, version 1.0.0, 2026,
+\href{https://github.com/DomTheDeveloper/research/tree/9d36a6b9a615c162d0fe9d9d362d705f5fb82222/bernstein}{GitHub, commit \texttt{9d36a6b9a615}}.
 \bibitem{Flo} M.~S. Floater, On a conjecture concerning interpolation
 by bivariate Bernstein polynomials, \emph{J. Approx. Theory} \textbf{293}
 (2023), 105920, \href{https://doi.org/10.1016/j.jat.2023.105920}{doi:10.1016/j.jat.2023.105920}.
+\bibitem{F15} S. Foucart, Three topics in multivariate spline theory,
+in \emph{Multivariate Splines and Algebraic Geometry}, Oberwolfach
+Rep. \textbf{12} (2015), 1152--1155, \doi{10.4171/OWR/2015/21}.
 \bibitem{Fou} S. Foucart, Solutions to three spline-related conjectures,
 preprint (2026), \arxiv{2611.31314}.
 \bibitem{G} J. Gro\v selj, The bivariate Bernstein collocation matrix of
 degree 24 is not a $P$-matrix, preprint (2026), \arxiv{2612.17718}.
+\bibitem{GT} K. Griffin and M.~J. Tsatsomeros, Principal minors,
+Part I: A method for computing all the principal minors of a matrix,
+\emph{Linear Algebra Appl.} \textbf{419} (2006), 107--124, \doi{10.1016/j.laa.2006.04.008}.
+\bibitem{IEEE} IEEE, \emph{IEEE Standard for Floating-Point Arithmetic},
+IEEE Std 754-2019, 2019, \href{https://ieeexplore.ieee.org/document/8766229}{IEEE Xplore 8766229}.
 \bibitem{JK} G. Jakli\v c and T. Kandu\v c, On positivity of principal
 minors of bivariate B\'ezier collocation matrix,
 \emph{Appl. Math. Comput.} \textbf{227} (2014), 320--328, \href{https://doi.org/10.1016/j.amc.2013.11.034}{doi:10.1016/j.amc.2013.11.034}.
+\bibitem{Arb} F. Johansson, Arb: Efficient arbitrary-precision
+midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.}
+\textbf{66} (2017), 1281--1292, \doi{10.1109/TC.2017.2690633}.
+\bibitem{KS} R.~C. Kirby and D. Shapero, High-order bounds-satisfying
+approximation of partial differential equations via finite element
+variational inequalities, \arxiv{2311.05880} (2023).
 \bibitem{LS} M.-J. Lai and L.~L. Schumaker, \emph{Spline Functions on
-Triangulations}, Cambridge University Press, 2007.
+Triangulations}, Cambridge University Press, 2007, \doi{10.1017/CBO9780511721588}.
+\bibitem{Sch} L.~L. Schumaker, A conjecture on Bernstein basis
+polynomials, in \emph{Mini-Workshop: Interpolation, Approximation,
+and Algebra}, Oberwolfach Rep. \textbf{19} (2022), 413,
+\doi{10.4171/OWR/2022/7}.
 \bibitem{WD} X. Wu and J. Deng, Negative principal minors of bivariate
 Bernstein--B\'ezier collocation matrices, preprint (2026), \arxiv{2612.06360}.
 \end{thebibliography}
