@@ -1,0 +1,22 @@
+Archived arithmetic only. Use --replay to reconstruct the trees.
+Class 27 prefix visits 12960011500 pending 75524
+Rechecked 75524 tasks in 63 batches
+Additional split visits 4 remaining 0
+Remaining classes 31 59 63 closed words 57 of 64
+All 15 deletions verified. Six-coordinate distance at least 5.
+Prior families removed 25843569 left 334325211
+Alternative families left 492749
+Core upper bound 5752233673285332380051461 of 40564819207303340847894502572032
+Coverage 99.999985819649 percent rounded down
+K3 ceiling 43 visits 2669092562 pending 0
+Possible interior sizes 53 through 197. Unique radius 26
+Below one in 10^17 through 68
+Word 31 starts 1200 uncertified core extensions 0 split visits 1004
+Exact signs + +, order 146 anchor (6, 6, 10) normalized pivot 4.171181340950542e-07
+Word 59 starts 1200 uncertified core extensions 0 split visits 1007
+Exact signs + +, order 141 anchor (6, 6, 10) normalized pivot 4.2311436673632224e-07
+Word 63 starts 1200 uncertified core extensions 0 split visits 1800
+Exact signs + +, order 155 anchor (6, 10, 6) normalized pivot 4.09422518068322e-07
+Word 31 order 204, positive multiplier, six exact identities passed.
+Word 59 order 204, positive multiplier, six exact identities passed.
+Word 63 order 204, positive multiplier, six exact identities passed.

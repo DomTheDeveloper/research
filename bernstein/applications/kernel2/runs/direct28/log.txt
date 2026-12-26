@@ -1,0 +1,2 @@
+start 1 cubes
+EXHAUSTED visits=5120085 tasks=15 maxdepth=83 failed=0 aborted=0 wall=29s

@@ -1,0 +1,79 @@
+== input validation 2026-12-25T16:22:34Z
+negative d outside C' -> rejected: kernel2 check failed: d_j < 0 outside C'
+negative r -> rejected: kernel2 check failed: r_j < 0
+wrong length p -> rejected: kernel2 check failed: record shape
+s = 0 -> rejected: kernel2 check failed: s must be positive
+indefinite K (negated diagonal) is_pd -> False
+K0 - c I with c just above the Rayleigh quotient of the smallest eigenvector: is_pd -> False (must be False)
+K0 - (c/4) I: is_pd -> False (expected True)
+corrupted Gram (asymmetric) -> rejected: kernel2: gram not symmetric
+corrupted Gram (target diagonal 0.33) -> rejected: kernel2: target diagonal bound
+corrupted Gram (entry 1.02) -> rejected: kernel2: gram entry bound
+== input validation 2026-12-25T16:22:46Z
+negative d outside C' -> rejected: kernel2 check failed: d_j < 0 outside C'
+negative r -> rejected: kernel2 check failed: r_j < 0
+wrong length p -> rejected: kernel2 check failed: record shape
+s = 0 -> rejected: kernel2 check failed: s must be positive
+indefinite K (negated diagonal) is_pd -> False
+smallest eigenvalue of the diagonally normalised K0 (float estimate): 9.486421e-09
+K0 - 0.90 mu diag(K0): is_pd -> True (expected True)
+K0 - 0.99 mu diag(K0): is_pd -> True (expected True)
+K0 - 1.01 mu diag(K0): is_pd -> False (expected False)
+K0 - 1.10 mu diag(K0): is_pd -> False (expected False)
+corrupted Gram (asymmetric) -> rejected: kernel2: gram not symmetric
+corrupted Gram (target diagonal 0.33) -> rejected: kernel2: target diagonal bound
+corrupted Gram (entry 1.02) -> rejected: kernel2: gram entry bound
+== planted-vector control 2026-12-25T16:22:52Z
+class31-Q0[0]-standard factor=1.000001 zero_others=False: visits=1963505 status=2 residual=69331 full_words_left=69331 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-Q0[0]-standard factor=1.000001 zero_others=True: visits=133407 status=2 residual=28983 full_words_left=28983 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-Q0[0]-standard factor=0.99 zero_others=True: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-Q0[0]-standard factor=0.99 zero_others=False: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-Q0[1]-standard factor=1.000001 zero_others=False: visits=2037283 status=2 residual=65176 full_words_left=65176 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-Q0[1]-standard factor=1.000001 zero_others=True: visits=47595 status=2 residual=12506 full_words_left=12506 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-Q0[1]-standard factor=0.99 zero_others=True: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-Q0[1]-standard factor=0.99 zero_others=False: visits=1169 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-record-0 factor=1.000001 zero_others=False: visits=30000000 status=2 residual=1349744 full_words_left=1349677 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-record-0 factor=1.000001 zero_others=True: visits=23351535 status=2 residual=8451305 full_words_left=8451305 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-record-0 factor=0.99 zero_others=True: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-record-0 factor=0.99 zero_others=False: visits=2235 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-record-1 factor=1.000001 zero_others=False: visits=30000000 status=1 residual=33 full_words_left=0 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-record-1 factor=1.000001 zero_others=True: visits=30000000 status=2 residual=7759288 full_words_left=7759223 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class31-record-1 factor=0.99 zero_others=True: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class31-record-1 factor=0.99 zero_others=False: visits=4245 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class63-record factor=1.000001 zero_others=False: visits=26648731 status=2 residual=4599969 full_words_left=4599969 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class63-record factor=1.000001 zero_others=True: visits=10325811 status=2 residual=3715872 full_words_left=3715872 W_in_residual=True -> OK (W not discharged)
+   word cube alone: status=2 (0 = discharged, 2 = not discharged)
+class63-record factor=0.99 zero_others=True: visits=1 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+class63-record factor=0.99 zero_others=False: visits=9 status=0 residual=0 full_words_left=0 W_in_residual=False -> W discharged
+   word cube alone: status=0 (0 = discharged, 2 = not discharged)
+== perturbed-matrix control 2026-12-25T16:45:36Z
+trial 0 label (1, 7, 14) sigma/A_ll=1.389e-01 eps=1/1000: det A'[W_I+l] < 0, K' pd=False -> rejected by is_pd
+trial 0 label (1, 7, 14) sigma/A_ll=1.389e-01 eps=-1/1000: det A'[W_I+l] > 0, K' pd=False -> rejected by is_pd
+trial 1 label (11, 10, 1) sigma/A_ll=1.337e-01 eps=1/1000: det A'[W_I+l] < 0, K' pd=False -> rejected by is_pd
+trial 1 label (11, 10, 1) sigma/A_ll=1.337e-01 eps=-1/1000: det A'[W_I+l] > 0, K' pd=False -> rejected by is_pd
+trial 2 label (9, 12, 1) sigma/A_ll=1.437e-01 eps=1/1000: det A'[W_I+l] < 0, K' pd=False -> rejected by is_pd
+trial 2 label (9, 12, 1) sigma/A_ll=1.437e-01 eps=-1/1000: det A'[W_I+l] > 0, K' pd=False -> rejected by is_pd
+== perturbed-matrix control 2 (outer diagonal of A made negative, d_l = 0) 2026-12-25T17:13:21Z
+label (1, 1, 20): A'_ll = -1 (1x1 minor negative), K' pd=False -> rejected by is_pd
+label (1, 15, 6): A'_ll = -1 (1x1 minor negative), K' pd=False -> rejected by is_pd
+label (6, 1, 15): A'_ll = -1 (1x1 minor negative), K' pd=False -> rejected by is_pd
+label (13, 1, 8): A'_ll = -1 (1x1 minor negative), K' pd=False -> rejected by is_pd
+label (20, 1, 1): A'_ll = -1 (1x1 minor negative), K' pd=False -> rejected by is_pd

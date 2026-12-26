@@ -1,0 +1,16 @@
+=== class 57 start 2026-12-25T16:50:06Z
+EXHAUSTED visits=437993709 tasks=732 maxdepth=117 failed=0 aborted=0 wall=500s
+=== class 57 end 2026-12-25T16:58:26Z
+=== class 15 start 2026-12-25T16:58:26Z
+EXHAUSTED visits=1230272919 tasks=1974 maxdepth=115 failed=0 aborted=0 wall=2222s
+=== class 15 end 2026-12-25T17:35:28Z
+=== class 31 start 2026-12-25T17:35:28Z
+class 31: groups 3979, finished 3979, missing 0, not exhausted 0, visits 4382241667 (record leaves 1319746653), worker time 27889s -> EXHAUSTED
+=== class 31 end 2026-12-25T19:32:23Z
+=== class 27 start 2026-12-25T19:32:23Z
+EXHAUSTED visits=2640023041 tasks=4285 maxdepth=106 failed=0 aborted=0 wall=2135s
+=== class 27 end 2026-12-25T20:07:58Z
+=== class 59 start 2026-12-25T20:07:58Z
+class 59: groups 3366, finished 3366, missing 0, not exhausted 0, visits 3911935925 (record leaves 1045632243), worker time 30900s -> EXHAUSTED
+=== class 59 end 2026-12-25T22:16:54Z
+=== class 63 start 2026-12-25T22:16:54Z

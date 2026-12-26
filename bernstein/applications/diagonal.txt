@@ -1,0 +1,21 @@
+Open edge multipliers verified through degree 20
+degree 3 positive pivots 1
+degree 4 positive pivots 3
+degree 5 positive pivots 6
+degree 6 positive pivots 10
+degree 7 positive pivots 15
+degree 8 positive pivots 21
+degree 9 positive pivots 28
+degree 10 positive pivots 36
+degree 11 positive pivots 45
+degree 12 positive pivots 55
+degree 13 positive pivots 66
+degree 14 positive pivots 78
+degree 15 positive pivots 91
+degree 16 positive pivots 105
+degree 17 positive pivots 120
+degree 18 positive pivots 136
+degree 19 positive pivots 153
+degree 20 positive pivots 171
+degree 21 strictly negative row products 190
+degree 22 strictly negative row products 210

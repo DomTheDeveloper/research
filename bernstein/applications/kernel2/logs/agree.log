@@ -1,0 +1,27 @@
+class 31 first A block: 2000 cubes, budget 400000. reference: visits 38589519, open 37. kernel2: visits 45635312, open 54. open in both 37, only reference 0, only kernel2 17 (241s)
+class 31 record 1326 fixed 36: reference visits 502063 kids 0 | kernel2 (budget 4e6) visits 705265 status 0 residual 0
+class 31 record 617 fixed 37: reference visits 69715 kids 0 | kernel2 (budget 4e6) visits 13121 status 0 residual 0
+class 31 record 1617 fixed 36: reference visits 1413499 kids 0 | kernel2 (budget 4e6) visits 18025 status 0 residual 0
+class 31 record 2666 fixed 38: reference visits 1199 kids 0 | kernel2 (budget 4e6) visits 29 status 0 residual 0
+class 31 record 197 fixed 40: reference visits 41514 kids 0 | kernel2 (budget 4e6) visits 113 status 0 residual 0
+class 31 record 296 fixed 38: reference visits 38462 kids 0 | kernel2 (budget 4e6) visits 1 status 0 residual 0
+class 31 record 3363 fixed 40: reference visits 276798 kids 0 | kernel2 (budget 4e6) visits 95713 status 0 residual 0
+class 31 record 2194 fixed 39: reference visits 1793 kids 0 | kernel2 (budget 4e6) visits 77 status 0 residual 0
+class 31 record 385 fixed 37: reference visits 91408 kids 0 | kernel2 (budget 4e6) visits 13723 status 0 residual 0
+class 31 record 1497 fixed 39: reference visits 434 kids 0 | kernel2 (budget 4e6) visits 119 status 0 residual 0
+class 31 record 2387 fixed 37: reference visits 23041 kids 0 | kernel2 (budget 4e6) visits 10217 status 0 residual 0
+class 31 record 237 fixed 37: reference visits 884002 kids 0 | kernel2 (budget 4e6) visits 1525 status 0 residual 0
+class 31 sample of 12 records: same outcome within the 4e6 budget in 12
+class 63 record 10611 fixed 32: reference visits 4000000 kids 10 | kernel2 (budget 4e6) visits 4000000 status 1 residual 9 | to exhaustion: visits 618813201 exhausted
+class 63 record 4943 fixed 46: reference visits 9626 kids 0 | kernel2 (budget 4e6) visits 278649 status 0 residual 0
+class 63 record 12937 fixed 43: reference visits 4000000 kids 7 | kernel2 (budget 4e6) visits 4000000 status 1 residual 9 | to exhaustion: visits 5493699 exhausted
+class 63 record 1582 fixed 33: reference visits 7880 kids 0 | kernel2 (budget 4e6) visits 43969 status 0 residual 0
+class 63 record 2373 fixed 30: reference visits 587402 kids 0 | kernel2 (budget 4e6) visits 164937 status 0 residual 0
+class 63 record 17559 fixed 33: reference visits 9700 kids 0 | kernel2 (budget 4e6) visits 1413 status 0 residual 0
+class 63 record 3084 fixed 40: reference visits 1485121 kids 0 | kernel2 (budget 4e6) visits 2196585 status 0 residual 0
+class 63 record 11982 fixed 40: reference visits 4000000 kids 7 | kernel2 (budget 4e6) visits 4000000 status 1 residual 7 | to exhaustion: visits 8019059 exhausted
+class 63 record 19096 fixed 45: reference visits 21565 kids 0 | kernel2 (budget 4e6) visits 6027 status 0 residual 0
+class 63 record 1900 fixed 29: reference visits 4000000 kids 7 | kernel2 (budget 4e6) visits 4000000 status 1 residual 7 | to exhaustion: visits 12206747 exhausted
+class 63 record 16627 fixed 32: reference visits 10342 kids 0 | kernel2 (budget 4e6) visits 30491 status 0 residual 0
+class 63 record 7035 fixed 30: reference visits 856667 kids 0 | kernel2 (budget 4e6) visits 1935287 status 0 residual 0
+class 63 sample of 12 records: same outcome within the 4e6 budget in 12

@@ -1,0 +1,4 @@
+Reflection blocks, signed bit lengths -5903 5281
+Reflection determinant, order 161 negative
+Asymmetric determinant, order 144, negative, 2967 digits, residue 853532841
+PASS

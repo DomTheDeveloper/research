@@ -1,0 +1,5 @@
+Three complete small inverse identities verified.
+Bridge verified by integer determinants at all degrees 40 through 55.
+Bridge also verified on [40,56] by 244 strict Bernstein signs.
+Tail polynomial negative for real d >= 56 by 123 strict power signs.
+Tail verified for all integer degrees >= 56 by 123 strict Newton signs.

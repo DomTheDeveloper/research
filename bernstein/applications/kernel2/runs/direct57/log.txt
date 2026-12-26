@@ -1,0 +1,10 @@
+start 1 cubes
+t=60 visits=34402959 tasks=58 queue=0 inflight=4 maxdepth=92
+t=120 visits=87098951 tasks=127 queue=16 inflight=4 maxdepth=94
+t=180 visits=150913884 tasks=231 queue=15 inflight=4 maxdepth=94
+t=240 visits=210792897 tasks=320 queue=26 inflight=4 maxdepth=101
+t=300 visits=272410812 tasks=420 queue=23 inflight=4 maxdepth=101
+t=360 visits=329728760 tasks=522 queue=5 inflight=4 maxdepth=101
+t=421 visits=388262618 tasks=637 queue=1 inflight=4 maxdepth=117
+t=481 visits=427082474 tasks=718 queue=0 inflight=1 maxdepth=117
+EXHAUSTED visits=437993709 tasks=732 maxdepth=117 failed=0 aborted=0 wall=500s

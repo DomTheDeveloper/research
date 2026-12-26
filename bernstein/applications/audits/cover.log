@@ -1,0 +1,4 @@
+Partition ac278a9aa6d6fd2ca4dfbd55781a8c66124e36e8987b62094bf70d4aa80c0e83 verified all 5 permutations on the exact 210 x 210 matrix
+Code frequencies [(0, 388855), (1, 537563), (2, 376047), (3, 9792), (4, 14736), (5, 7295)]
+Uncompressed witness SHA256 afd3adb92af0c1c66ae2c412a3afb92abc29d20d8b1ba1875d3765dfb22e92be
+Omitted groups 12067 remaining groups for numerical work 9628

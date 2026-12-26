@@ -1,0 +1,4 @@
+All 5 coordinate actions checked on 210 x 210 integer entries.
+1334288 starting cubes collapsed to one root of size 2^147.
+945433 strict comparisons verified. 388855 retained.
+Ordered partition digest ac278a9aa6d6fd2ca4dfbd55781a8c66124e36e8987b62094bf70d4aa80c0e83

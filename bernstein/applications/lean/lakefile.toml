@@ -1,0 +1,10 @@
+name = "B23"
+defaultTargets = ["B23"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d945487e727d81451a4d705f63bb24b21da116ac"
+
+[[lean_lib]]
+name = "B23"

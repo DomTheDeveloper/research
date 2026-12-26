@@ -1,0 +1,29 @@
+Outer hyperplanes 91409 visits 584415906 deepest 176
+Omission hyperplanes 147993 rank 13
+mask  0  multiplicity 1  visits       6138  deepest  58  old cubes        43
+mask  1  multiplicity 3  visits     504822  deepest  79  old cubes     18022
+mask  3  multiplicity 3  visits   10266226  deepest  91  old cubes    156712
+mask  7  multiplicity 1  visits  110513280  deepest 105  old cubes    542062
+mask  8  multiplicity 3  visits      15804  deepest  60  old cubes       202
+mask  9  multiplicity 3  visits   11303216  deepest  90  old cubes   1502592
+mask 10  multiplicity 6  visits    1124252  deepest  81  old cubes     41337
+mask 11  multiplicity 6  visits  201030414  deepest 113  old cubes   3708909
+mask 14  multiplicity 3  visits   24527447  deepest  89  old cubes    392247
+mask 24  multiplicity 3  visits     210329  deepest  70  old cubes     13446
+mask 25  multiplicity 6  visits   42646084  deepest 114  old cubes   3844357
+mask 28  multiplicity 3  visits    6252214  deepest  88  old cubes    211223
+mask 29  multiplicity 6  visits  598821208  deepest 124  old cubes   8822530
+mask 56  multiplicity 1  visits   17046129  deepest  90  old cubes    474582
+Verified masks 14 of 20 six-bit patterns 48 of 64
+Subtree visits 1024267563
+Earlier representative cubes eliminated 19728264 remaining 379860186
+Earlier core upper bound reduced by 1048028425552087618914168
+Unresolved core upper bound 7134563566196480069691790 of 40564819207303340847894502572032
+Percentage floor to 12 decimals 99.999982411942
+Uncovered masks [15, 27, 31, 57, 59, 63]
+No proof of unrestricted positivity unless every mask is closed.
+Minimum necessary selected core 34 outer 9 total 43
+Fraction below 1e-17 for population 105 through size 41
+Last passing bound 2.803820475834244e-18 next 1.6863185827667294e-17
+Fraction below 1e-17 for population 210 through size 67
+Last passing bound 8.469916236246665e-18 next 1.752806988676231e-17

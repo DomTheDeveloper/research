@@ -1,0 +1,22 @@
+d=24 orbits=28 points=145 det(T)<0 bits=2037
+d=25 orbits=31 points=168 det(T)<0 bits=2363
+d=26 orbits=34 points=174 det(T)<0 bits=2814
+d=27 orbits=30 points=160 det(T)<0 bits=2518
+d=28 orbits=36 points=192 det(T)<0 bits=3286
+d=29 orbits=31 points=159 det(T)<0 bits=2925
+d=30 orbits=33 points=183 det(T)<0 bits=3320
+d=31 orbits=42 points=222 det(T)<0 bits=4500
+d=32 orbits=64 points=351 det(T)<0 bits=7034
+d=33 orbits=28 points=142 det(T)<0 bits=3218
+d=34 orbits=29 points=159 det(T)<0 bits=3505
+d=35 orbits=37 points=201 det(T)<0 bits=4742
+d=36 orbits=55 points=304 det(T)<0 bits=7066
+d=37 orbits=49 points=261 det(T)<0 bits=6735
+d=38 orbits=42 points=222 det(T)<0 bits=6234
+d=39 orbits=31 points=177 det(T)<0 bits=4470
+d=40..55 all 16 determinants of order 26 strictly negative
+d>=56 all 123 initial differences strictly negative, final bits 2195
+planar order 18 det<0, bits 4371
+d>= 3200000000 all 204 initial differences strictly negative
+edge limit det<0, all four unsigned deletion determinants positive
+PASS

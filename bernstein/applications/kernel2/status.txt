@@ -1,0 +1,6 @@
+binding 624a77cea558745ecb5bb0cc940b9899abde3c26ca71f969ddb958fd0863cb58
+s groups 271 of 271 retained leaves 354093 visits 999249921
+r groups 9357 of 9357 retained leaves 34762 visits 11680561834
+numerical groups 9628 of 9628 missing 0
+visits 12679811755
+Complete ledger, including full input and symmetry checks. Numerical replay is separate.

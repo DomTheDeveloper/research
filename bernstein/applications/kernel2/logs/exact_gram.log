@@ -1,0 +1,9 @@
+standard Gram G0.bin
+exact solve and product 157s
+entries checked 47895, violations 0 (218s)
+record 31 0
+exact solve and product 331s
+entries checked 47895, violations 0 (506s)
+record 63 100
+exact solve and product 327s
+entries checked 47895, violations 0 (502s)

@@ -1,0 +1,324 @@
+Run outputs for forge_centre.py and forge_centre_audit.py · 22 December 2026 (UTC)
+
+All machines: 4 virtual cores, Intel Xeon with AVX-512, g++ 13.3.0, numpy 2.5.3, scipy 1.18.1,
+python-flint 0.9.0, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1, --workers 4. Machines are named A to K.
+Every replay below ran on a clean checkout of the named commit with no file modified.
+
+sha256 of the sources used by every replay except the first class 31 replay on machine A
+14d5916d4f41baea9245c6b9fc448f811ded5c24998c7aade4b3629f5ed71d5d  forge_centre.py   (commits 67f0b876 onward)
+229fd2045eee3bdf0812406920b257aa98457fed55cf1c4be14a32e634d4fb2f  forge_tight.cpp
+46abe322e7b98df345df4f94632188b9a7b0a8833745918e09802264fff9cdaf  forge_centre_scales.json
+
+== Summary of the records (python3 forge_centre.py --summary forge_centre-work) ==
+Recorded arithmetic only. Use --replay --prefix for the proof.
+Class 31 forge_centre-work prefix batches 400 visits 731087849 starting cubes 129038
+  steps 164 first stage cubes 129825 visits 2964985060
+  second stage: definite multiplier 1 re-centred projection 3525 standard fallback 0 visits 1064395723 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 31 total remaining 0 CLOSED in the record
+Class 59 forge_centre-work prefix batches 400 visits 728358301 starting cubes 128430
+  steps 147 first stage cubes 129036 visits 2642356115
+  second stage: definite multiplier 0 re-centred projection 2916 standard fallback 0 visits 858883963 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 59 total remaining 0 CLOSED in the record
+Class 63 part63-0 prefix batches 375 visits 727744059 starting cubes 51548
+  steps 209 first stage cubes 58952 visits 3128203519
+  second stage: definite multiplier 0 re-centred projection 5621 standard fallback 0 visits 5316357990 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 part63-1 prefix batches 0 visits 0 starting cubes 51548
+  steps 170 first stage cubes 57219 visits 2875063934
+  second stage: definite multiplier 0 re-centred projection 4800 standard fallback 0 visits 4213715211 exact outer steps 0
+  its 471 remaining cubes continue in 3 directories
+Class 63 rest-0 prefix batches 0 visits 0 starting cubes 157
+  steps 59 first stage cubes 4805 visits 928696969
+  second stage: definite multiplier 3 re-centred projection 1853 standard fallback 0 visits 2755847819 exact outer steps 0
+  its 231 remaining cubes continue in 3 directories
+Class 63 rest-0 prefix batches 0 visits 0 starting cubes 77
+  steps 18 first stage cubes 565 visits 122613628
+  second stage: definite multiplier 0 re-centred projection 277 standard fallback 0 visits 321020374 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 rest-1 prefix batches 0 visits 0 starting cubes 77
+  steps 18 first stage cubes 545 visits 113614725
+  second stage: definite multiplier 0 re-centred projection 259 standard fallback 0 visits 324300196 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 rest-2 prefix batches 0 visits 0 starting cubes 77
+  steps 14 first stage cubes 519 visits 110953570
+  second stage: definite multiplier 0 re-centred projection 250 standard fallback 0 visits 316436897 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 rest-1 prefix batches 0 visits 0 starting cubes 157
+  steps 34 first stage cubes 2216 visits 411374020
+  second stage: definite multiplier 0 re-centred projection 923 standard fallback 0 visits 1314937559 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 rest-2 prefix batches 0 visits 0 starting cubes 157
+  steps 48 first stage cubes 3168 visits 600149637
+  second stage: definite multiplier 1 re-centred projection 1341 standard fallback 0 visits 1856736590 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 part63-2 prefix batches 0 visits 0 starting cubes 51549
+  steps 209 first stage cubes 59227 visits 3123483939
+  second stage: definite multiplier 4 re-centred projection 5732 standard fallback 0 visits 5294372381 exact outer steps 0
+  remaining cubes 0 CLOSED in the record
+Class 63 total remaining 0 CLOSED in the record
+
+== Searches ==
+Class 31            machine A   164 steps
+Class 59            machine B   147 steps
+Class 63 prefix     machine A   375 batches, cut into part63-0, part63-1, part63-2
+Class 63 part63-0   machine C   209 steps
+Class 63 part63-1   machine D   170 steps, then its 471 cubes cut into rest-0, rest-1, rest-2
+  rest-0            machine D   59 steps, then its 231 cubes cut into rest-0, rest-1, rest-2
+    rest-0/rest-0   machine D   18 steps
+    rest-0/rest-1   machine A   18 steps
+    rest-0/rest-2   machine K   14 steps
+  rest-1            machine A   34 steps
+  rest-2            machine B   48 steps
+Class 63 part63-2   machine E   209 steps
+Each search ended with "Class k CLOSED from the saved queue" or was stopped and cut as shown.
+
+== Replays ==
+record                       machine  commit    start     end       final line
+Class 31 with prefix         A        1155a7d9  05:18     07:17     Class 31 prefix regenerated from its six-bit word / Class 31 replayed. No cube remains.
+Class 31 with prefix         H        faafe048  07:32:40  08:49:19  Class 31 prefix regenerated from its six-bit word / Class 31 forge_centre-work replayed. No cube remains.
+Class 59 with prefix         C        faafe048  07:24     08:22     Class 59 prefix regenerated from its six-bit word / Class 59 forge_centre-work replayed. No cube remains.
+Class 63 prefix only         H        faafe048  07:25     07:32     Class 63 starting queue of 154645 cubes confirmed in 3 part(s)
+Class 63 part63-0            F        faafe048  07:25:12  08:58:26  Class 63 part63-0 replayed. No cube remains.
+Class 63 part63-1 --shallow  G        faafe048  07:25:12  09:12:55  Class 63 part63-1 replayed. Its 471 remaining cubes are the starting cubes of 3 continuation directories.
+  rest-0 --shallow           K        7b4d2ce8  08:28:08  09:14:55  Class 63 rest-0 replayed. Its 231 remaining cubes are the starting cubes of 3 continuation directories.
+    rest-0/rest-0            K        7b4d2ce8  08:21:11  08:28:08  Class 63 rest-0 replayed. No cube remains.
+    rest-0/rest-1            D        6d96028e  08:10:52  08:17:16  Class 63 rest-1 replayed. No cube remains.
+    rest-0/rest-2            D        7b4d2ce8  08:20:47  08:26:39  Class 63 rest-2 replayed. No cube remains.
+  rest-1                     E        039b0cc5  07:43:54  08:11:02  Class 63 rest-1 replayed. No cube remains.
+  rest-2                     E        039b0cc5  08:11:02  08:45:58  Class 63 rest-2 replayed. No cube remains.
+Class 63 part63-2            B        039b0cc5  07:43:47  09:41:06  Class 63 part63-2 replayed. No cube remains.
+Every run exited with status 0. The first class 31 replay on machine A used the driver before the
+changes for divided records. It is the only replay on the machine that produced the record.
+Machine H replayed class 31 again. The record files are identical at every commit named.
+Machine D replayed rest-0/rest-1 and rest-0/rest-2, which were searched on machines A and K.
+Machine K replayed rest-0 and rest-0/rest-0, which were searched on machine D.
+
+sha256 of the record files as replayed
+7a2b1084f8d6cfd005025a663ff6fd95af58ad9ba40a41654c1fae3d9de86f15  forge_centre-work/centre31.jsonl.gz
+bf876b794677b494cab7439fe36c6e506fd48b274a66eea2e3948e67602d32da  forge_centre-work/tight31.json.gz
+6471df72bc83346587cb79ed146052c0fdff9aa1b3fffdcac6379e9aa5bc068c  forge_centre-work/centre59.jsonl.gz
+a16085bbf4723e4d8c837d715741d8b070f0232cb9bb48bf6233e879500dc69d  forge_centre-work/tight59.json.gz
+73fe6ec8874ec7440586f96fb54442da2e83109538f8e29df676db01e994dfc2  forge_centre-work/part63-0/centre63.jsonl.gz
+88bc2c3926e648db120adf3d48ef41bf56d068c1d6bb5d55afcceaf9527277e1  forge_centre-work/part63-0/tight63.json.gz
+efaf30653e1eeb8a83eb5483a976ed8de4a7ee834df580d1d9b5f9b01d9720df  forge_centre-work/part63-1/centre63.jsonl.gz
+dcba00158c9da070a422f7671b8199243ec761c4263c073cbffac670840b25ab  forge_centre-work/part63-1/tight63.json.gz
+c14e84b5a9e704f59db0086a562142edbb127d689151a5f3f1a79137b7164066  forge_centre-work/part63-1/rest-0/centre63.jsonl.gz
+d2a8a69929e9aebda9eb03d26d3f809f0358a3d706e6cdfaac55f8b75041abf7  forge_centre-work/part63-1/rest-0/tight63.json.gz
+425bd64d199d652827d97ed51d1fb9e0d47416122eca60733bb998e5089ebed7  forge_centre-work/part63-1/rest-0/rest-0/centre63.jsonl.gz
+5b8dbc40e2536863769a5cf89e0543dd2eaad2bcb0d84d49af9515051ef96884  forge_centre-work/part63-1/rest-0/rest-0/tight63.json.gz
+ce15001a2ccd51d489703372c5042cf9e3cb8d551d393ae6042350b156717480  forge_centre-work/part63-1/rest-0/rest-1/centre63.jsonl.gz
+3f61359b168b0546da232cbccbd017625e706b0d3466782ad78b409f973165cc  forge_centre-work/part63-1/rest-0/rest-1/tight63.json.gz
+0ce630d4d1bd22bc42664a01b331588aebf007ce0dd5a1b2826645a3b7d3b9ab  forge_centre-work/part63-1/rest-0/rest-2/centre63.jsonl.gz
+809b069fb9606d90a0543b3d5484aec12fcac0849acc36594badebeff5e1d85e  forge_centre-work/part63-1/rest-0/rest-2/tight63.json.gz
+8bc8f1569f276efad62ee5bece61db7a7e2663b52e4589744b944dbf29446e02  forge_centre-work/part63-1/rest-1/centre63.jsonl.gz
+e81d9212bcfb5d72e7d476115ae41e68ed9c8b2f18b9e4dda736ebd2a189961f  forge_centre-work/part63-1/rest-1/tight63.json.gz
+e4e4c501031f3196f43933e39815d90b40c58fd44bc159493fe1f7c3840cb569  forge_centre-work/part63-1/rest-2/centre63.jsonl.gz
+c9f4dff63e5c87694e9b1208b5628d6eb69655a11441800bf97b0f4bc2bbb8de  forge_centre-work/part63-1/rest-2/tight63.json.gz
+7e3696188c9dad82780ceef94bb67bf1e80d7f597bb24f567fbe65c1bc13f88d  forge_centre-work/part63-2/centre63.jsonl.gz
+af359677944091ce9c7787643b2692ac84863c7588f28880e928f875e459d79e  forge_centre-work/part63-2/tight63.json.gz
+
+== Exact audit of sampled second-stage records (forge_centre_audit.py) ==
+python3 forge_centre_audit.py forge_centre-work --mask 31 --count 8 --limit 2000000 --workers 4      (machine A, seed 22)
+Class 31 second-stage records 3526 audited 9 {'lmi': 1, 'proj': 8} recorded visits 1295992
+  exact Gram entries and scalar kernel agree with every audited record
+python3 forge_centre_audit.py forge_centre-work --mask 59 --count 8 --limit 2000000 --workers 4      (machine A, seed 22)
+Class 59 second-stage records 2916 audited 8 {'proj': 8} recorded visits 1086523
+  exact Gram entries and scalar kernel agree with every audited record
+python3 forge_centre_audit.py forge_centre-work --mask 63 --count 20 --limit 2000000 --workers 4     (machine C, commit 8a9b16b9, seed 22)
+Class 63 second-stage records 21064 audited 23 {'lmi': 3, 'proj': 20} recorded visits 3888167
+  exact Gram entries and scalar kernel agree with every audited record
+python3 forge_centre_audit.py forge_centre-work --seed 7 --count 8 --limit 2000000 --workers 4       (machine D, commit 8a9b16b9)
+Class 31 second-stage records 3526 audited 9 {'lmi': 1, 'proj': 8} recorded visits 2886176
+  exact Gram entries and scalar kernel agree with every audited record
+Class 59 second-stage records 2916 audited 8 {'proj': 8} recorded visits 302545
+  exact Gram entries and scalar kernel agree with every audited record
+Class 63 second-stage records 21064 audited 11 {'lmi': 3, 'proj': 8} recorded visits 1130373
+  exact Gram entries and scalar kernel agree with every audited record
+python3 forge_centre_audit.py forge_centre-work --mask 63 --seed 11 --count 9 --limit 2000000 --workers 4   (machine A)
+Class 63 second-stage records 21064 audited 12 {'lmi': 3, 'proj': 9} recorded visits 704193
+  exact Gram entries and scalar kernel agree with every audited record
+
+80 record checks on 73 distinct records: 17 of class 31, 16 of class 59, 40 of class 63.
+The two seed-22 runs on machine A preceded the change that adds continuation directories to the
+sample. Classes 31 and 59 have none, so their samples are unaffected.
+The audit samples records with at most 2,000,000 recorded visits. Longer records are covered by
+the replays only.
+sha256 930c53d5517ce82fbe4a18ed1d1b0c2dfc305a92a11877dc1a24ae3ba12a0568  forge_centre_audit.py
+
+Later the same day the option --least was added to forge_centre_audit.py so that long records can be
+sampled. Every second-stage record that returned cubes to the queue has exactly 4,000,000 visits
+(3,853 records), so the runs above could not draw any of them.
+python3 forge_centre_audit.py forge_centre-work --seed 5 --count 4 --least 4000000 --workers 4      (machine A, working tree after 500730e7)
+Class 31 second-stage records 3526 audited 4 {'proj': 4} recorded visits 16000000
+  exact Gram entries and scalar kernel agree with every audited record
+Class 59 second-stage records 2916 audited 4 {'proj': 4} recorded visits 16000000
+  exact Gram entries and scalar kernel agree with every audited record
+Class 63 second-stage records 21064 audited 4 {'proj': 4} recorded visits 16000000
+  exact Gram entries and scalar kernel agree with every audited record
+In total 85 distinct records: 21 of class 31, 20 of class 59, 44 of class 63.
+sha256 f8aea87b4e48bf7ae33311a7ab9e7f8f2b41a54df4e3eedbd05db5f95f6be610  forge_centre_audit.py (with --least)
+
+== Threshold control ==
+class 31 cube fixed 41 recorded visits 109562 | ratio 1.000001: visits 4000000 survivors 2388815 containing the planted word 1 leaf survives True | ratio 0.99: survivors 15 leaf survives False
+class 31 cube fixed 39 recorded visits 30144 | ratio 1.000001: visits 4000000 survivors 1597627 containing the planted word 1 leaf survives True | ratio 0.99: survivors 18 leaf survives False
+class 31 cube fixed 37 recorded visits 126096 | ratio 1.000001: visits 62949 survivors 35552 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+Class 31 threshold control passed for 3 cubes
+class 59 cube fixed 35 recorded visits 32523 | ratio 1.000001: visits 133973 survivors 53031 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+class 59 cube fixed 35 recorded visits 73570 | ratio 1.000001: visits 4000000 survivors 1665959 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+class 59 cube fixed 35 recorded visits 11723 | ratio 1.000001: visits 4000000 survivors 1776647 containing the planted word 1 leaf survives True | ratio 0.99: survivors 13 leaf survives False
+Class 59 threshold control passed for 3 cubes
+class 63 cube fixed 31 recorded visits 158094 | ratio 1.000001: visits 4000000 survivors 1714169 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+class 63 cube fixed 46 recorded visits 212882 | ratio 1.000001: visits 4000000 survivors 2373080 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+class 63 cube fixed 32 recorded visits 34611 | ratio 1.000001: visits 4000000 survivors 2041871 containing the planted word 1 leaf survives True | ratio 0.99: survivors 0 leaf survives False
+Class 63 threshold control passed for 3 cubes
+
+== Earlier searches, replayed from their roots at commit 039b0cc5 ==
+NEXT.md listed these two replays as outstanding. Both ran once, exited with status 0 and raised no exception.
+
+python3 forge_tight.py --replay --workers 4          (machine I, 07:45:49 to 09:28:53)
+classes 27 ceiling 105 batches 10 visits 9792338 pending 427
+  ... one line per ten batches ...
+classes 27 ceiling 105 batches 2550 visits 12960011500 pending 75524
+Batches 50 visits 4 pending 15524
+Batches 63 visits 4 pending 0
+Batches 50 visits 343277111 pending 21539
+Batches 100 visits 702443329 pending 40913
+Batches 150 visits 1043167406 pending 55007
+Batches 200 visits 1372316305 pending 66409
+Batches 250 visits 1679750962 pending 69900
+Batches 300 visits 1973885280 pending 68511
+Batches 350 visits 2245399522 pending 56886
+Batches 400 visits 2493139863 pending 36693
+Batches 447 visits 2669092562 pending 0
+All requested batch checks passed.
+Class 27 prefix visits 12960011500 pending 75524
+Rechecked 75524 tasks in 63 batches
+Additional split visits 4 remaining 0
+Remaining classes 31 59 63 closed words 57 of 64
+All 15 deletions verified. Six-coordinate distance at least 5.
+Prior families removed 25843569 left 334325211
+Alternative families left 492749
+Core upper bound 5752233673285332380051461 of 40564819207303340847894502572032
+Coverage 99.999985819649 percent rounded down
+K3 ceiling 43 visits 2669092562 pending 0
+Possible interior sizes 53 through 197. Unique radius 26
+Below one in 10^17 through 68
+
+python3 forge_optimize.py --replay --account --workers 4    (machine J, 07:45:46 to 09:11:27)
+class 27 families 47520 visits 2233365
+class 31 families 73402 visits 3439017
+class 59 families 118633 visits 5551654
+class 63 families 300714 visits 13296043
+Total representative families 540269 maximum free interior positions 179
+  ... progress lines ...
+The closing lines, from "Class 27 remains open after 5385656144 visits and 1000 batches" through
+"Last passing upper fraction 8.559256515191066e-18", are identical to forge_optimize.txt.
+
+sha256 of the files used
+6357c21e5ca7bbe90e1cec5a22682d01258fd36d615b8ed800ba0b6bc19410c6  forge_tight.py
+229fd2045eee3bdf0812406920b257aa98457fed55cf1c4be14a32e634d4fb2f  forge_tight.cpp
+668f91f9ee033554f52dc2d41f860423fa02eb3b5facc6eb1197d1deae3e1883  forge_tight.json.gz
+639adc9cc0545c6cd963b08c1d2c439efcdd72b84704c1225a38365898eb773c  forge_optimize.py
+848e3f03d0ee16ce49546c8c334e8990f50ac553953f80d4e561f7db968c4ac0  forge_optimize.cpp
+47ca76664768a57db5573b0db9372ea09e23ea1de8b0a6b3d6b220b3565519c3  forge_optimize.json.gz
+15c37404fa7568b5a35c80cfad6e245cbfc738a3f656aeafc3c7ab83afb7f3fe  forge22.py
+af7a5f91a52d2020de9631dd0ad446e3fd31a0d7a5c1497deb02ef4719afb6af  forge22.cpp
+b260cf1408cdb01c86f78185098378d0ad29b0d3eec928cb9574f564bbbac222  forge22.json.gz
+65f6606bf61bb8dc695fd8659394b565102799bb3c91e2219c16660c5c04c603  joint22.py
+
+== Automated adversarial reviews, 22 December ==
+Four agents that had taken no part in the work were each given the paper and the sources, told to look
+for errors, and run without network access and without write access to the repository. None reported
+an error in the mathematics, the programs or the records. What each recomputed, as reported by it:
+
+1. Lemma 77 against forge_tight.cpp. Disassembled both builds (fused operations only where the proof
+   says, one square root and one division per pivot, no approximate reciprocal, contraction off).
+   Dumped stored pivots and factors on 244 search paths (standard matrix and two synthetic ones, depth
+   up to 152) and formed the backward error E exactly in rationals: largest entry 2^-49.7 against the
+   bound 2^-37. Verified on 99 paths that the computed block minus the exact Schur complement is
+   positive semidefinite. Tested the final 3x3 test on 400,000 near-threshold matrices with no false
+   pass. Sanitizer builds clean. Packed and scalar kernels byte-identical on every batch run.
+   Findings: the proof omitted the sentence that G dominates the exact Gram matrix and that E is
+   symmetric (added). The kernel does not itself check symmetry, the diagonal bounds or the presence
+   of the allowance; every caller in the repository supplies them.
+2. Theorem 79, Theorem 80 and forge_centre.py. Rebuilt H and K from the displayed formula and compared
+   with form() on 13 records. Checked the kernel-vector identity exactly on 33 random selections.
+   All nine definite multipliers certified by ball elimination. Rebuilt the Gram enclosure at 400
+   bits for two records and the standard matrix (largest deviation 0.5 unit). Closed two recorded
+   cubes with an independent NumPy branch and bound. Checked in all 27,506 second-stage records the
+   signs and types of the stored integers, and in every record that each first-stage digest matches
+   the cubes that follow. Reran the class 63 prefix check and one continuation. Reproduced the
+   table of Theorem 80 from the records.
+   Findings: three wording gaps in the paper (a reference to an unused step, the source of positivity
+   on K2, the audit description), all corrected; the audit cap, removed by the run above.
+3. The chain before the last appendix. Compared all 210x210 entries of the integer matrix with an
+   independent rational implementation. Enumerated the 20 orbits of six-bit words and matched them
+   with the paper and the code. Certified the two multipliers of Theorem 68 by 2000-bit ball
+   elimination. Reran all fourteen searches of Theorem 68 (1,024,267,563 visits, digests equal to
+   forge22.json.gz) and the class 57 search of Corollary 74 from its root. Evaluated the exact
+   projected target block for all 75,524 cubes of Theorem 78: 75,522 pass directly and two after
+   splitting, as recorded. Certified the diagonal multipliers of Theorem 38 for degrees 3 to 20.
+   Findings: Theorem 68 did not say its two weight vectors are positive (added; the driver checks
+   it); no replay of the fourteen searches had been recorded (see the next section); the face
+   factorization was not a separate statement (now a lemma in Section 1).
+4. Theorems 1 and 17. Recomputed the sign of every determinant of Theorem 1 for degrees 23 to 39
+   with FLINT and, in degree 23, with its own fraction-free elimination. Verified the polynomial
+   identity of Section 4 with its own code, the 123 negative differences, and direct determinants
+   of order 715 for every degree 40 to 55 and of order 481 at degrees 56, 57, 60, 100, 200, 1000
+   and 10^6. Ran degree21.py in full (5,043 leaves, PASS) and rederived 119 leaves with exact Schur
+   complements and its own integer LDL bound.
+   Findings: none beyond notes. The degree-21 verifier uses rigorous fixed-point enclosures in
+   integers, not exact rationals.
+
+These reviews are automated and share their origin with the tools that wrote the appendix. They are
+not a substitute for review by a person.
+
+== Searches of Theorem 68 rerun from their roots ==
+python3 -B forge22.py --workers 4      (machine A, working tree after 500730e7; Tue Dec 22 17:14:21 UTC 2026 to Tue Dec 22 17:44:03 UTC 2026)
+Exit status 0. The program printed "closed" for each of the masks 0, 1, 3, 7, 8, 9, 10, 11, 14, 24, 25,
+28, 29, 56 and then its report. The report is identical, line for line, to the committed forge22.txt,
+including "Subtree visits 1024267563", the outer hyperplanes (91409, visits 584415906) and the
+omission hyperplanes (147993, rank 13). For every mask the driver requires an empty residual and no
+unfinished job. It prints a notice if the visits, peak or digest of a traversal differ from the stored
+ones, and no notice was printed. An earlier attempt the same day was stopped by a ten-minute limit of
+the shell after twelve masks had closed; it reported no discrepancy.
+sha256 15c37404fa7568b5a35c80cfad6e245cbfc738a3f656aeafc3c7ab83afb7f3fe  forge22.py
+sha256 af7a5f91a52d2020de9631dd0ad446e3fd31a0d7a5c1497deb02ef4719afb6af  forge22.cpp
+
+== Class 63 in a single run ==
+python3 -B forge_centre.py --replay forge_centre-work --prefix --mask 63 --workers 4     (machine L, commit 500730e7)
+Started 22 December 16:37:31 UTC, ended 23:12:31 UTC, one process started once, four workers. Exit status 0.
+g++ 13.3.0, Python 3.13.18, python-flint 0.9.0, numpy 2.5.3, Intel Xeon 2.30GHz, 4 processors.
+sha256 14d5916d4f41baea9245c6b9fc448f811ded5c24998c7aade4b3629f5ed71d5d  forge_centre.py
+sha256 6357c21e5ca7bbe90e1cec5a22682d01258fd36d615b8ed800ba0b6bc19410c6  forge_tight.py
+sha256 229fd2045eee3bdf0812406920b257aa98457fed55cf1c4be14a32e634d4fb2f  forge_tight.cpp
+sha256 639adc9cc0545c6cd963b08c1d2c439efcdd72b84704c1225a38365898eb773c  forge_optimize.py
+sha256 15c37404fa7568b5a35c80cfad6e245cbfc738a3f656aeafc3c7ab83afb7f3fe  forge22.py
+sha256 65f6606bf61bb8dc695fd8659394b565102799bb3c91e2219c16660c5c04c603  joint22.py
+Complete output:
+Class 63 prefix regenerated from its six-bit word
+Class 63 part63-0 replayed. No cube remains.
+Class 63 part63-1 replayed. Its 471 remaining cubes are the starting cubes of 3 continuation directories.
+Class 63 rest-0 replayed. Its 231 remaining cubes are the starting cubes of 3 continuation directories.
+Class 63 rest-0 replayed. No cube remains.
+Class 63 rest-1 replayed. No cube remains.
+Class 63 rest-2 replayed. No cube remains.
+Class 63 rest-1 replayed. No cube remains.
+Class 63 rest-2 replayed. No cube remains.
+Class 63 part63-2 replayed. No cube remains.
+exit 0
+
+
+== 25 December 2026: the fourteen direct classes rebuilt with a second compiler
+Machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores (2 workers, nice 19, shared with another job). Compiler: Ubuntu clang 18.1.3 (clang++ substituted for g++ in the two compile calls of forge22.py and the one in joint22.py; flags unchanged: -std=c++20 -march=native -O3 -ffp-contract=off). Wall time a little over an hour.
+Command: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B forge22.py --workers 2
+sha256 af7a5f91a52d2020de9631dd0ad446e3fd31a0d7a5c1497deb02ef4719afb6af  forge22.cpp (in the copy)
+sha256 fcd23834c1e3f833ecc9400238aa4881eb22195f03fce368f1486fda103a354f  joint22.cpp (in the copy)
+sha256 af9e3cf5581ca5cf3816347ef8a8396d65c09291234ea7e61140ed530d1280d0  forge22.py (in the copy)
+sha256 313ff88ca350860c7b82f35fd72fbf16627b85e97f4f3fd6371a30b855f23c70  joint22.py (in the copy)
+Progress lines (stderr): closed 0 closed 1 closed 3 closed 7 closed 8 closed 9 closed 10 closed 11 closed 14 closed 24 closed 25 closed 28 closed 29 closed 56 
+No 'Traversal changed' line: the visits, depth and digest of every class equal the stored ones.
+Remaining output identical to forge22.txt (diff empty).
+exit 0

@@ -1,0 +1,37 @@
+start 1 cubes
+t=60 visits=53879346 tasks=78 queue=27 inflight=4 maxdepth=88
+t=120 visits=126261185 tasks=168 queue=40 inflight=4 maxdepth=91
+t=180 visits=201898736 tasks=275 queue=53 inflight=4 maxdepth=103
+t=240 visits=281515357 tasks=363 queue=86 inflight=4 maxdepth=103
+t=300 visits=345543867 tasks=458 queue=88 inflight=4 maxdepth=103
+t=360 visits=407938868 tasks=546 queue=119 inflight=4 maxdepth=103
+t=420 visits=468697336 tasks=639 queue=147 inflight=4 maxdepth=103
+t=480 visits=539824576 tasks=752 queue=143 inflight=4 maxdepth=103
+t=540 visits=610132397 tasks=856 queue=136 inflight=4 maxdepth=103
+t=600 visits=677760394 tasks=945 queue=157 inflight=4 maxdepth=103
+t=660 visits=752571788 tasks=1093 queue=123 inflight=4 maxdepth=103
+t=720 visits=829315027 tasks=1240 queue=100 inflight=4 maxdepth=103
+t=780 visits=899037190 tasks=1340 queue=143 inflight=4 maxdepth=103
+t=840 visits=975840089 tasks=1463 queue=146 inflight=4 maxdepth=103
+t=900 visits=1053597498 tasks=1582 queue=133 inflight=4 maxdepth=103
+t=960 visits=1120124868 tasks=1694 queue=145 inflight=4 maxdepth=105
+t=1020 visits=1189903091 tasks=1801 queue=164 inflight=4 maxdepth=105
+t=1080 visits=1271083376 tasks=1945 queue=137 inflight=4 maxdepth=105
+t=1140 visits=1348386344 tasks=2067 queue=111 inflight=4 maxdepth=105
+t=1200 visits=1427326440 tasks=2203 queue=109 inflight=4 maxdepth=105
+t=1260 visits=1495906452 tasks=2296 queue=147 inflight=4 maxdepth=105
+t=1320 visits=1563595039 tasks=2406 queue=168 inflight=4 maxdepth=105
+t=1380 visits=1638154652 tasks=2524 queue=151 inflight=4 maxdepth=105
+t=1441 visits=1720205773 tasks=2665 queue=128 inflight=4 maxdepth=105
+t=1501 visits=1795887002 tasks=2792 queue=145 inflight=4 maxdepth=105
+t=1561 visits=1870486765 tasks=2929 queue=142 inflight=4 maxdepth=105
+t=1621 visits=1957623455 tasks=3124 queue=92 inflight=4 maxdepth=106
+t=1681 visits=2033039150 tasks=3308 queue=81 inflight=4 maxdepth=106
+t=1741 visits=2121092041 tasks=3433 queue=116 inflight=4 maxdepth=106
+t=1801 visits=2198615668 tasks=3555 queue=95 inflight=4 maxdepth=106
+t=1861 visits=2272929314 tasks=3635 queue=149 inflight=4 maxdepth=106
+t=1921 visits=2348931117 tasks=3782 queue=102 inflight=4 maxdepth=106
+t=1981 visits=2428701446 tasks=3913 queue=89 inflight=4 maxdepth=106
+t=2041 visits=2509926120 tasks=4064 queue=33 inflight=4 maxdepth=106
+t=2101 visits=2589688501 tasks=4181 queue=44 inflight=4 maxdepth=106
+EXHAUSTED visits=2640023041 tasks=4285 maxdepth=106 failed=0 aborted=0 wall=2135s

@@ -1,0 +1,4 @@
+stock/same class 0 self-test 6677 OK
+stock same matched 24677 tests plus residual lists over three Gram loads 9975985ba0191753099e42ab5ce459082860dd96746587523570ea46ba6b9f01
+fullrow fast matched 24677 tests plus residual lists over three Gram loads 23b83b95413d0e4de07ff2e990273da9bb6e318d05fed9e319076a0b24a4df6b
+All three binaries passed target boundary, full-word residual and asymmetry controls.

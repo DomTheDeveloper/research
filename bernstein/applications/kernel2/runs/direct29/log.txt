@@ -1,0 +1,28 @@
+start 1 cubes
+t=60 visits=19169952 tasks=52 queue=13 inflight=4 maxdepth=88
+t=120 visits=52861369 tasks=149 queue=18 inflight=4 maxdepth=92
+t=180 visits=88395024 tasks=256 queue=1 inflight=4 maxdepth=92
+t=241 visits=102947187 tasks=296 queue=2 inflight=4 maxdepth=92
+t=301 visits=109290706 tasks=306 queue=15 inflight=4 maxdepth=92
+t=361 visits=117888710 tasks=329 queue=17 inflight=4 maxdepth=92
+t=422 visits=122782825 tasks=339 queue=14 inflight=4 maxdepth=92
+t=482 visits=131949728 tasks=353 queue=31 inflight=4 maxdepth=92
+t=543 visits=140000499 tasks=372 queue=40 inflight=4 maxdepth=92
+t=603 visits=145267690 tasks=399 queue=13 inflight=4 maxdepth=93
+t=663 visits=153356024 tasks=412 queue=27 inflight=4 maxdepth=93
+t=724 visits=163026759 tasks=448 queue=18 inflight=4 maxdepth=94
+t=784 visits=170769306 tasks=464 queue=25 inflight=4 maxdepth=94
+t=844 visits=179062925 tasks=500 queue=16 inflight=4 maxdepth=94
+t=905 visits=184810508 tasks=516 queue=7 inflight=4 maxdepth=94
+t=965 visits=193395883 tasks=539 queue=16 inflight=4 maxdepth=94
+t=1025 visits=201880164 tasks=554 queue=37 inflight=4 maxdepth=94
+t=1086 visits=208983534 tasks=573 queue=49 inflight=4 maxdepth=94
+t=1146 visits=216894463 tasks=599 queue=48 inflight=4 maxdepth=106
+t=1206 visits=224160082 tasks=621 queue=57 inflight=4 maxdepth=106
+t=1267 visits=232481519 tasks=660 queue=36 inflight=4 maxdepth=106
+t=1327 visits=240506980 tasks=687 queue=27 inflight=4 maxdepth=106
+t=1387 visits=256966107 tasks=749 queue=18 inflight=4 maxdepth=106
+t=1448 visits=280198268 tasks=831 queue=1 inflight=4 maxdepth=106
+t=1508 visits=304801933 tasks=907 queue=18 inflight=4 maxdepth=108
+t=1568 visits=338020855 tasks=1033 queue=0 inflight=2 maxdepth=111
+EXHAUSTED visits=355447243 tasks=1084 maxdepth=114 failed=0 aborted=0 wall=1617s

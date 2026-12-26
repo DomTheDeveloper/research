@@ -1,0 +1,2 @@
+Order 131. Exact signed determinant negative. Digits 2669. Residue 100396939.
+SHA256 of signed decimal without newline 950c05881f4b7791af6f71626f7510301578bd96367ec2be519b981c1da32c16

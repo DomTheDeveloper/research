@@ -1,0 +1,18 @@
+2026-12-25T20:07:59Z class 59: 3366 groups (0 done), 3579 record leaves, 898110 standard leaves, plan sha 7e0b12820998d8be16268bdb45075804a08d52f8dd049f7ebb92ae39fbb48abb
+665s groups 200/3366 visits 660638811 (last r2441 1003725 visits 4s)
+899s groups 400/3366 visits 820464231 (last r951 630819 visits 5s)
+1072s groups 600/3366 visits 891584571 (last r1182 306479 visits 4s)
+1233s groups 800/3366 visits 938486909 (last r1426 152763 visits 2s)
+1382s groups 1000/3366 visits 969041589 (last r493 76361 visits 2s)
+1541s groups 1200/3366 visits 990016797 (last r1071 80215 visits 2s)
+1677s groups 1400/3366 visits 1006223011 (last r482 70575 visits 3s)
+1806s groups 1600/3366 visits 1018072655 (last r1431 54881 visits 2s)
+1932s groups 1800/3366 visits 1027334979 (last r1056 24349 visits 3s)
+2062s groups 2000/3366 visits 1034337067 (last r1532 32887 visits 2s)
+2173s groups 2200/3366 visits 1039023219 (last r74 10999 visits 3s)
+2285s groups 2400/3366 visits 1042283231 (last r2077 13869 visits 2s)
+2399s groups 2600/3366 visits 1044363827 (last r2250 7351 visits 3s)
+2517s groups 2800/3366 visits 1045449199 (last r1199 2935 visits 2s)
+3039s groups 3000/3366 visits 1621125881 (last s81 5409610 visits 43s)
+5915s groups 3200/3366 visits 2963464037 (last s281 9023818 visits 131s)
+class 59: groups 3366, finished 3366, missing 0, not exhausted 0, visits 3911935925 (record leaves 1045632243), worker time 30900s -> EXHAUSTED

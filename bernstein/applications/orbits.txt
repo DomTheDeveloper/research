@@ -1,0 +1,16 @@
+24 145 negative invariant, positive alternating, residue 874549
+25 168 negative invariant, positive alternating, residue 670492
+26 174 negative invariant, positive alternating, residue 8517
+27 160 negative invariant, positive alternating, residue 48958
+28 192 negative invariant, positive alternating, residue 692889
+29 159 negative invariant, positive alternating, residue 509667
+30 183 negative invariant, positive alternating, residue 664674
+31 222 negative invariant, positive alternating, residue 647766
+32 351 negative invariant, positive alternating, residue 369243
+33 142 negative invariant, positive alternating, residue 943597
+34 159 negative invariant, positive alternating, residue 797353
+35 201 negative invariant, positive alternating, residue 980462
+36 304 negative invariant, positive alternating, residue 47851
+37 261 negative invariant, positive alternating, residue 816149
+38 222 negative invariant, positive alternating, residue 423077
+39 177 negative invariant, positive alternating, residue 840810

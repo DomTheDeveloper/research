@@ -1,0 +1,21 @@
+Arithmetic only. Run --replay --account to regenerate the new proofs.
+Class 27 remains open after 5385656144 visits and 1000 batches
+Class 27 pending 45428 distinct projected cubes 39025
+Class 27 per-word upper count before size cuts 33837353840181051392 of 633825300114114700748351602688
+Core ceiling 41 visits 1501071072
+Complete class 15 prefix visits 3251227143 old families 6983601
+Prefix pending 13249 reflected pairs 7277 reflected visits 228025510 pending 0
+Complete class 57 prefix visits 1530054077 old families 12707805
+Prefix pending 2674 reflected pairs 153 reflected visits 1136717 pending 0
+Remaining classes [27, 31, 59, 63]
+All 64 words checked, 12 sufficient two-point deletions, minimum six-position distance 4
+Representatives closed 16 words covered 54
+Visits in alternative reduction 24520079
+Visits for size and class bounds 11897170663
+Old families remaining before size cuts 360168780
+Alternative reduction 540269 families of order at most 179
+Possible interior size 51 through 197 unique radius 25
+Core upper count 5752335185368101825842635 of 40564819207303340847894502572032
+Coverage percent rounded down 99.999985819398
+Fixed interior sizes below one in 10^17 through 68
+Last passing upper fraction 8.559256515191066e-18

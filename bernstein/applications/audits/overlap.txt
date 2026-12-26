@@ -1,0 +1,4 @@
+9628 matching decisions and 12679811755 visits per ledger
+7410 identical receipts
+2218 groups with different timing data covering 6953871818 visits
+This comparison cannot establish search correctness or independence.
